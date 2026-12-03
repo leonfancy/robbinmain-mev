@@ -7,9 +7,9 @@ use rh_common::{
 };
 use rh_state::{ArbEvmSimulator, CachedRpcDb};
 use serde_json::{Value, json};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::time::{SystemTime, UNIX_EPOCH};
-use tracing::{debug, info};
+use tracing::{debug, info, warn};
 
 #[derive(Debug, Clone)]
 pub struct V4Hop {
@@ -40,20 +40,32 @@ pub struct V4ScanReport {
     pub cycles_evaluated: usize,
     pub revm_sims_run: u64,
     pub revm_total_us: u64,
+    pub rpc_verified_count: u64,
+    pub rpc_rejected_count: u64,
     pub opportunities: Vec<Opportunity>,
 }
 
+/// Shadow Mode live RPC verification context (zero-cache `eth_call` with `stateOverrides`).
+#[derive(Clone, Default)]
+pub struct ShadowVerifyContext {
+    pub enabled: bool,
+    pub executor_runtime_code: Option<Bytes>,
+    pub pinned_slots: Vec<(Address, U256, U256)>,
+    pub override_state_diff: Vec<(B256, B256)>,
+}
+
 /// Uniswap V4 Flash Accounting Multi-Hop (2/3/4-hop) Triangular Arbitrage Strategy.
-/// - Strictly uses verified whitelist pools (counterfeit stock pools excluded)
-/// - Refreshes pool `slot0` + `liquidity` in a single batched `eth_getStorageAt` call
-/// - Fast analytical pre-filter followed by **mandatory 100% Arbitrum-revm bytecode verification**
-///   for every candidate cycle (especially any pool with non-zero Hooks!)
+/// - Strictly uses verified whitelist pools & canonical deduplicated cycles
+/// - Uses `fresh_storage_view()` per scan so dynamic V4 Hook fees & tickBitmaps NEVER go stale
+/// - Decodes exact on-chain `uint256 netProfit` directly from `RobinhoodArbExecutor` return data
+/// - Cross-verifies passing opportunities against zero-cache live RPC `eth_call` in Shadow Mode
 pub struct V4ArbStrategy {
     cfg: BotConfig,
     cycles: Vec<V4Cycle>,
     sim_executor: Address,
     sim_caller: Address,
     has_executor_code: bool,
+    shadow_ctx: ShadowVerifyContext,
 }
 
 impl V4ArbStrategy {
@@ -62,12 +74,13 @@ impl V4ArbStrategy {
         sim_executor: Address,
         sim_caller: Address,
         has_executor_code: bool,
+        shadow_ctx: ShadowVerifyContext,
     ) -> Self {
         let cycles = discover_cycles(&cfg.v4_pools, cfg.contracts.usdg, Address::ZERO);
         info!(
             pools = cfg.v4_pools.len(),
             cycles = cycles.len(),
-            "Initialized Uniswap V4 Flash Accounting cycle graph"
+            "Initialized canonical deduplicated Uniswap V4 Flash Accounting cycle graph"
         );
         Self {
             cfg,
@@ -75,6 +88,7 @@ impl V4ArbStrategy {
             sim_executor,
             sim_caller,
             has_executor_code,
+            shadow_ctx,
         }
     }
 
@@ -82,7 +96,8 @@ impl V4ArbStrategy {
         self.cycles.len()
     }
 
-    /// Scan all discovered V4 cycles against live `PoolManager` storage slots + `revm` verification.
+    /// Scan all canonical V4 cycles against live `PoolManager` storage slots + fresh-storage `revm`
+    /// + live zero-cache `eth_call` cross-verification in Shadow Mode.
     pub async fn scan(
         &self,
         db: &CachedRpcDb,
@@ -94,6 +109,9 @@ impl V4ArbStrategy {
         if self.cfg.v4_pools.is_empty() || self.cycles.is_empty() {
             return Ok(report);
         }
+
+        // Fresh storage view sharing immutable contract bytecodes only -> ZERO stale Hook/tick slots!
+        let scan_db = db.fresh_storage_view(&self.shadow_ctx.pinned_slots);
 
         let pm = self.cfg.contracts.uni_v4_pool_manager;
         let mut calls: Vec<(String, Value)> = Vec::with_capacity(self.cfg.v4_pools.len() * 2);
@@ -135,9 +153,8 @@ impl V4ArbStrategy {
                 continue;
             }
 
-            // Refresh hot storage cache in `db` so `revm` sees exact same slot0/liquidity!
-            db.insert_storage(pm, U256::from_be_bytes(s0_key.0), s0_u);
-            db.insert_storage(pm, U256::from_be_bytes(sl_key.0), sl_u);
+            scan_db.insert_storage(pm, U256::from_be_bytes(s0_key.0), s0_u);
+            scan_db.insert_storage(pm, U256::from_be_bytes(sl_key.0), sl_u);
 
             states.insert(
                 i,
@@ -163,7 +180,6 @@ impl V4ArbStrategy {
         for cycle in &self.cycles {
             report.cycles_evaluated += 1;
 
-            // Analytical spot-rate product across cycle hops
             let mut rate_product = 1.0f64;
             let mut all_live = true;
             for hop in &cycle.hops {
@@ -172,15 +188,13 @@ impl V4ArbStrategy {
                     break;
                 };
                 let p_cfg = &self.cfg.v4_pools[hop.pool_idx];
-                // Raw price = (sqrtPriceX96 / 2^96)^2 = amount1 / amount0 (in raw units)
-                let sqrt_f = u256_to_f64(st.sqrt_price_x96) / 79228162514264337593543950336.0; // 2^96
+                let sqrt_f = u256_to_f64(st.sqrt_price_x96) / 79228162514264337593543950336.0;
                 let raw_price_1_per_0 = sqrt_f * sqrt_f;
                 if raw_price_1_per_0 <= 0.0 || !raw_price_1_per_0.is_finite() {
                     all_live = false;
                     break;
                 }
                 let eff_fee_pips = if p_cfg.fee == V4_DYNAMIC_FEE_FLAG {
-                    // Use live slot0 lp_fee if populated, fallback to conservative 500 pips (5 bps)
                     if st.lp_fee > 0 && st.lp_fee < 100_000 {
                         st.lp_fee
                     } else {
@@ -198,15 +212,12 @@ impl V4ArbStrategy {
                 rate_product *= hop_rate;
             }
 
-            // Require meaningful analytical edge before spending revm cycles
-            // (dynamic-hook pools often charge higher adaptive fees, so require >= 10 bps)
             let min_rate = if cycle.has_hooks { 1.0010 } else { 1.0003 };
             if !all_live || rate_product <= min_rate {
                 continue;
             }
 
             let spread = rate_product - 1.0;
-            // Test candidate notional sizes (conservative sizes suited to RH Chain ±2% pool depths)
             let test_usd_sizes = [250.0f64, 1_000.0, 3_000.0];
             let mut best_opp: Option<Opportunity> = None;
 
@@ -214,7 +225,6 @@ impl V4ArbStrategy {
                 let amount_in_u128 = if cycle.start_token == self.cfg.contracts.usdg {
                     (notional_usd * 1e6) as u128
                 } else {
-                    // Native ETH (18 decimals)
                     ((notional_usd / self.cfg.risk.eth_price_usd) * 1e18) as u128
                 };
                 if amount_in_u128 == 0 {
@@ -259,10 +269,10 @@ impl V4ArbStrategy {
                     IRobinhoodArbExecutor::execV4TriangularArbCall { p: payload }.abi_encode(),
                 );
 
-                // Mandatory revm bytecode simulation (100% penetrates dynamic Hooks!)
-                let (sim_ok, gas_used) = if self.has_executor_code {
+                // Step 1: Mandatory fresh-storage revm bytecode simulation (penetrates all V4 Hooks!)
+                let (exact_profit_raw, gas_used) = if self.has_executor_code {
                     match ArbEvmSimulator::simulate_call(
-                        db.clone(),
+                        scan_db.clone(),
                         self.sim_caller,
                         self.sim_executor,
                         calldata.clone(),
@@ -275,43 +285,79 @@ impl V4ArbStrategy {
                         Ok(sim) => {
                             report.revm_sims_run += 1;
                             report.revm_total_us += sim.elapsed_us;
-                            if !sim.success {
+                            if !sim.success || sim.output.len() < 32 {
                                 debug!(
                                     path = %cycle.label,
                                     notional_usd,
                                     spread_bps = spread * 10_000.0,
                                     reason = ?sim.revert_reason,
-                                    "V4 revm sim reverted (slippage/hook fee)"
+                                    "V4 fresh revm sim reverted"
                                 );
-                                (false, sim.gas_used)
-                            } else {
-                                (true, sim.gas_used)
+                                break;
                             }
+                            let profit_u256 = U256::from_be_slice(&sim.output[..32]);
+                            (profit_u256, sim.gas_used)
                         }
                         Err(e) => {
                             debug!(path = %cycle.label, err = %e, "V4 revm sim error");
-                            (false, 250_000)
+                            break;
                         }
                     }
                 } else {
-                    // Without compiled executor bytecode, only allow zero-hook analytical preview
-                    if cycle.has_hooks {
-                        (false, 250_000)
-                    } else {
-                        (true, 220_000)
-                    }
+                    break;
                 };
 
-                if !sim_ok {
-                    // Larger notional sizes only increase slippage; break early to save CPU & RPC calls
-                    break;
-                }
+                // Step 2 (Shadow Mode): Zero-cache live RPC `eth_call(stateOverrides)` cross-verification!
+                let verified_profit_raw = if self.shadow_ctx.enabled {
+                    match db
+                        .rpc()
+                        .eth_call_with_override(
+                            self.sim_caller,
+                            self.sim_executor,
+                            &calldata,
+                            self.shadow_ctx.executor_runtime_code.as_ref(),
+                            &self.shadow_ctx.override_state_diff,
+                        )
+                        .await
+                    {
+                        Ok(Ok(ret)) if ret.len() >= 32 => {
+                            report.rpc_verified_count += 1;
+                            U256::from_be_slice(&ret[..32])
+                        }
+                        Ok(Ok(_)) => {
+                            report.rpc_rejected_count += 1;
+                            break;
+                        }
+                        Ok(Err(revert_msg)) => {
+                            report.rpc_rejected_count += 1;
+                            debug!(
+                                path = %cycle.label,
+                                notional_usd,
+                                %revert_msg,
+                                "Shadow live eth_call cross-check reverted (spread closed or hook delta)"
+                            );
+                            break;
+                        }
+                        Err(e) => {
+                            report.rpc_rejected_count += 1;
+                            warn!(path = %cycle.label, err = %e, "Shadow eth_call RPC error; skipping unverified opp");
+                            break;
+                        }
+                    }
+                } else {
+                    exact_profit_raw
+                };
 
-                let est_gross = notional_usd * spread * 0.65;
+                // Convert exact verified wei profit to USD
+                let exact_gross_usd = if cycle.start_token == self.cfg.contracts.usdg {
+                    u256_to_f64(verified_profit_raw) / 1e6
+                } else {
+                    (u256_to_f64(verified_profit_raw) / 1e18) * self.cfg.risk.eth_price_usd
+                };
                 let gas_usd =
                     ((gas_used as f64) * (base_fee_wei as f64) / 1e18) * self.cfg.risk.eth_price_usd;
-                let est_net = est_gross - gas_usd;
-                if est_net < self.cfg.risk.min_arb_profit_usd {
+                let exact_net_usd = exact_gross_usd - gas_usd;
+                if exact_net_usd < self.cfg.risk.min_arb_profit_usd {
                     continue;
                 }
 
@@ -333,9 +379,9 @@ impl V4ArbStrategy {
                     hops: cycle.hops.len(),
                     amount_in: U256::from(amount_in_u128),
                     profit_token: cycle.start_token,
-                    est_gross_profit_usd: est_gross,
+                    est_gross_profit_usd: exact_gross_usd,
                     est_gas_units: gas_used,
-                    est_net_profit_usd: est_net,
+                    est_net_profit_usd: exact_net_usd,
                     calldata,
                     guarded_slots,
                     has_hooks: cycle.has_hooks,
@@ -356,8 +402,9 @@ impl V4ArbStrategy {
                 info!(
                     path = %cycle.label,
                     spread_bps = format!("{:.2}", spread * 10_000.0),
-                    net_usd = format!("{:.4}", opp.est_net_profit_usd()),
-                    "UNISWAP V4 TRIANGULAR ARB OPPORTUNITY VERIFIED BY REVM"
+                    exact_net_usd = format!("{:.4}", opp.est_net_profit_usd()),
+                    gas = opp.est_gas_units(),
+                    "VERIFIED LIVE UNISWAP V4 ARB (REVM + LIVE RPC CONFIRMED)"
                 );
                 report.opportunities.push(opp);
             }
@@ -367,7 +414,7 @@ impl V4ArbStrategy {
     }
 }
 
-/// Discover all simple 2-hop, 3-hop, and 4-hop cycles starting & ending at `usdg` or `native_eth`.
+/// Discover canonical deduplicated 2-hop, 3-hop, and 4-hop cycles starting & ending at `usdg` or `native_eth`.
 fn discover_cycles(pools: &[V4PoolConfig], usdg: Address, native_eth: Address) -> Vec<V4Cycle> {
     let mut adj: HashMap<Address, Vec<(usize, Address, bool)>> = HashMap::new();
     for (idx, p) in pools.iter().enumerate() {
@@ -375,7 +422,7 @@ fn discover_cycles(pools: &[V4PoolConfig], usdg: Address, native_eth: Address) -
         adj.entry(p.currency1).or_default().push((idx, p.currency0, false));
     }
 
-    let mut cycles = Vec::new();
+    let mut raw_cycles = Vec::new();
     for (start_token, start_dec) in [(usdg, 6u8), (native_eth, 18u8)] {
         let mut path_hops: Vec<V4Hop> = Vec::new();
         let mut used_pools: Vec<usize> = Vec::new();
@@ -387,14 +434,26 @@ fn discover_cycles(pools: &[V4PoolConfig], usdg: Address, native_eth: Address) -
             start_token,
             start_dec,
             start_token,
-            4, // up to 4 hops (e.g. USDG -> ETH -> NVDA -> SPY -> USDG)
+            4,
             &mut path_hops,
             &mut used_pools,
             &mut visited_tokens,
-            &mut cycles,
+            &mut raw_cycles,
         );
     }
-    cycles
+
+    // Deduplicate rotated equivalents (e.g. USDG->ETH|ETH->USDG == ETH->USDG|USDG->ETH)
+    // Prefer USDG start_token since it appears first in loop above!
+    let mut seen: HashSet<Vec<(usize, bool)>> = HashSet::new();
+    let mut deduped = Vec::new();
+    for c in raw_cycles {
+        let mut sig: Vec<(usize, bool)> = c.hops.iter().map(|h| (h.pool_idx, h.zero_for_one)).collect();
+        sig.sort_unstable();
+        if seen.insert(sig) {
+            deduped.push(c);
+        }
+    }
+    deduped
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -481,4 +540,49 @@ fn u256_to_f64(u: U256) -> f64 {
         + (limbs[1] as f64) * 18446744073709551616.0
         + (limbs[2] as f64) * 3.402823669209385e38
         + (limbs[3] as f64) * 6.277101735386681e57
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use alloy::primitives::address;
+
+    fn mock_pool(id_byte: u8, c0: Address, c1: Address, s0: &str, s1: &str) -> V4PoolConfig {
+        V4PoolConfig {
+            pool_id: B256::repeat_byte(id_byte),
+            label: format!("{s0}/{s1}"),
+            currency0: c0,
+            currency1: c1,
+            symbol0: s0.to_string(),
+            symbol1: s1.to_string(),
+            decimals0: 18,
+            decimals1: 6,
+            fee: 500,
+            tick_spacing: 10,
+            hooks: Address::ZERO,
+        }
+    }
+
+    #[test]
+    fn canonical_cycle_discovery_deduplicates_rotations() {
+        let eth = Address::ZERO;
+        let usdg = address!("5fc5360D0400a0Fd4f2af552ADD042D716F1d168");
+        let nvda = address!("d0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC");
+
+        // Two parallel ETH/USDG pools + a triangle ETH-NVDA-USDG
+        let pools = vec![
+            mock_pool(1, eth, usdg, "ETH", "USDG"),
+            mock_pool(2, eth, usdg, "ETH", "USDG"),
+            mock_pool(3, eth, nvda, "ETH", "NVDA"),
+            mock_pool(4, usdg, nvda, "USDG", "NVDA"),
+        ];
+
+        let cycles = discover_cycles(&pools, usdg, eth);
+        // Without rotation dedup, both USDG-start and ETH-start would duplicate every 2-hop & 3-hop cycle!
+        // With dedup:
+        // - 2 parallel ETH/USDG pools -> 2 directed 2-hop cycles (pool1->pool2 and pool2->pool1), both starting in USDG
+        // - 2 triangles via pool1/pool2 + pool3 + pool4 -> 4 directed 3-hop cycles (2 clockwise, 2 ccw), all starting in USDG
+        assert_eq!(cycles.len(), 6);
+        assert!(cycles.iter().all(|c| c.start_token == usdg));
+    }
 }

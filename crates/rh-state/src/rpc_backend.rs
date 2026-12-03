@@ -22,6 +22,7 @@ impl RpcClient {
     pub fn new(url: String) -> anyhow::Result<Self> {
         let http = Client::builder()
             .use_rustls_tls()
+            .user_agent("rh-mev/1.0")
             .tcp_nodelay(true)
             .pool_idle_timeout(Duration::from_secs(90))
             .pool_max_idle_per_host(16)
@@ -113,6 +114,57 @@ impl RpcClient {
         let s = res.as_str().unwrap_or("0x");
         let raw = hex::decode(s.trim_start_matches("0x"))?;
         Ok(Bytes::from(raw))
+    }
+
+    /// Zero-cache live RPC `eth_call` with optional `stateOverrides` (code + stateDiff).
+    /// Returns `Ok(Ok(return_bytes))` on success, `Ok(Err(revert_msg))` on EVM revert.
+    pub async fn eth_call_with_override(
+        &self,
+        from: Address,
+        to: Address,
+        data: &[u8],
+        code_override: Option<&Bytes>,
+        state_diff: &[(B256, B256)],
+    ) -> anyhow::Result<Result<Bytes, String>> {
+        let mut override_obj = serde_json::Map::new();
+        if let Some(code) = code_override {
+            override_obj.insert("code".to_string(), json!(format!("0x{}", hex::encode(code))));
+        }
+        if !state_diff.is_empty() {
+            let mut diff_map = serde_json::Map::new();
+            for (slot, val) in state_diff {
+                diff_map.insert(format!("{slot:#x}"), json!(format!("{val:#x}")));
+            }
+            override_obj.insert("stateDiff".to_string(), Value::Object(diff_map));
+        }
+
+        let tx_obj = json!({
+            "from": format!("{from:#x}"),
+            "to": format!("{to:#x}"),
+            "data": format!("0x{}", hex::encode(data)),
+            "gas": "0x2625a0"
+        });
+        let params = if override_obj.is_empty() {
+            json!([tx_obj, "latest"])
+        } else {
+            let mut overrides = serde_json::Map::new();
+            overrides.insert(format!("{to:#x}"), Value::Object(override_obj));
+            json!([tx_obj, "latest", Value::Object(overrides)])
+        };
+
+        let body = json!({
+            "jsonrpc": "2.0",
+            "id": 1,
+            "method": "eth_call",
+            "params": params
+        });
+        let resp = self.post_json_with_retry(&body).await?;
+        if let Some(err) = resp.get("error") {
+            return Ok(Err(err.to_string()));
+        }
+        let s = resp["result"].as_str().unwrap_or("0x");
+        let raw = hex::decode(s.trim_start_matches("0x"))?;
+        Ok(Ok(Bytes::from(raw)))
     }
 
     pub async fn eth_get_storage_at(&self, addr: Address, slot: B256) -> anyhow::Result<B256> {
@@ -242,6 +294,23 @@ impl CachedRpcDb {
     /// Clear mutable storage cache on new block if full refresh is requested while keeping immutable bytecodes!
     pub fn clear_storage_cache(&self) {
         self.storage.clear();
+    }
+
+    /// Create an ephemeral per-scan view sharing immutable contract bytecodes (`accounts`/`code_by_hash`)
+    /// but using a **fresh empty storage map** so dynamic V4 Hook fees and tickBitmaps never go stale!
+    pub fn fresh_storage_view(&self, pinned_slots: &[(Address, U256, U256)]) -> Self {
+        let fresh_storage = Arc::new(DashMap::new());
+        for &(addr, slot, val) in pinned_slots {
+            fresh_storage.insert((addr, slot), val);
+        }
+        Self {
+            rpc: self.rpc.clone(),
+            accounts: Arc::clone(&self.accounts),
+            storage: fresh_storage,
+            code_by_hash: Arc::clone(&self.code_by_hash),
+            cache_hits: Arc::clone(&self.cache_hits),
+            cache_misses: Arc::clone(&self.cache_misses),
+        }
     }
 
     pub fn cache_hit_rate(&self) -> f64 {

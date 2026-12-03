@@ -11,7 +11,7 @@ pub struct StockTokenInfo {
 }
 
 /// Conditional storage precondition for `eth_sendRawTransactionConditional`.
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct GuardedSlot {
     pub account: Address,
     pub slot: B256,
@@ -95,6 +95,13 @@ impl Opportunity {
                 format!("MorphoLiq({market_label} @ {borrower:#x})")
             }
             Self::V4TriangularArb { path_label, .. } => format!("V4Arb({path_label})"),
+        }
+    }
+
+    pub fn detected_at_ms(&self) -> u64 {
+        match self {
+            Self::MorphoLiquidation { detected_at_ms, .. }
+            | Self::V4TriangularArb { detected_at_ms, .. } => *detected_at_ms,
         }
     }
 }

@@ -2,6 +2,7 @@ use crate::abi::{
     IMorphoIrm, IMorphoOracle, IMorphoView, IRobinhoodArbExecutor, LiquidatePayload, Market,
     MarketParams, PoolKey, SwapLeg,
 };
+use crate::v4_arb::ShadowVerifyContext;
 use alloy::primitives::{Address, B256, Bytes, U256, aliases::{I24, U24}};
 use alloy::sol_types::SolCall;
 use rh_common::{
@@ -33,6 +34,8 @@ pub struct MorphoScanReport {
     pub opportunities: Vec<Opportunity>,
     pub revm_sims_run: u64,
     pub revm_total_us: u64,
+    pub rpc_verified_count: u64,
+    pub rpc_rejected_count: u64,
 }
 
 #[derive(Clone)]
@@ -55,6 +58,7 @@ pub struct MorphoStrategy {
     sim_executor: Address,
     sim_caller: Address,
     has_executor_code: bool,
+    shadow_ctx: ShadowVerifyContext,
 }
 
 impl MorphoStrategy {
@@ -63,6 +67,7 @@ impl MorphoStrategy {
         sim_executor: Address,
         sim_caller: Address,
         has_executor_code: bool,
+        shadow_ctx: ShadowVerifyContext,
     ) -> Self {
         let mut borrowers_by_market: HashMap<B256, HashSet<Address>> = HashMap::new();
         for m in &cfg.morpho_markets {
@@ -80,6 +85,7 @@ impl MorphoStrategy {
             sim_executor,
             sim_caller,
             has_executor_code,
+            shadow_ctx,
         }
     }
 
@@ -363,10 +369,13 @@ impl MorphoStrategy {
                     IRobinhoodArbExecutor::execMorphoLiquidationCall { p: payload }.abi_encode(),
                 );
 
-                // Run real Arbitrum-aware revm bytecode simulation when executor bytecode is available
+                // Run fresh-storage Arbitrum-aware revm bytecode simulation + live RPC cross-check
+                let mut exact_gross_usd = est_gross_usd;
+                let mut exact_net_usd = est_net_usd;
                 if self.has_executor_code && hf < 1.0 {
+                    let scan_db = db.fresh_storage_view(&self.shadow_ctx.pinned_slots);
                     match ArbEvmSimulator::simulate_call(
-                        db.clone(),
+                        scan_db,
                         self.sim_caller,
                         self.sim_executor,
                         calldata.clone(),
@@ -379,7 +388,7 @@ impl MorphoStrategy {
                         Ok(sim) => {
                             report.revm_sims_run += 1;
                             report.revm_total_us += sim.elapsed_us;
-                            if !sim.success {
+                            if !sim.success || sim.output.len() < 32 {
                                 debug!(
                                     market = %lm.cfg.label,
                                     %borrower,
@@ -388,7 +397,54 @@ impl MorphoStrategy {
                                 );
                                 continue;
                             }
+                            let mut exact_raw = U256::from_be_slice(&sim.output[..32]);
+                            if self.shadow_ctx.enabled {
+                                match db
+                                    .rpc()
+                                    .eth_call_with_override(
+                                        self.sim_caller,
+                                        self.sim_executor,
+                                        &calldata,
+                                        self.shadow_ctx.executor_runtime_code.as_ref(),
+                                        &self.shadow_ctx.override_state_diff,
+                                    )
+                                    .await
+                                {
+                                    Ok(Ok(ret)) if ret.len() >= 32 => {
+                                        report.rpc_verified_count += 1;
+                                        exact_raw = U256::from_be_slice(&ret[..32]);
+                                    }
+                                    Ok(Ok(_)) => {
+                                        report.rpc_rejected_count += 1;
+                                        continue;
+                                    }
+                                    Ok(Err(revert_msg)) => {
+                                        report.rpc_rejected_count += 1;
+                                        debug!(
+                                            market = %lm.cfg.label,
+                                            %borrower,
+                                            %revert_msg,
+                                            "Shadow live eth_call Morpho cross-check reverted"
+                                        );
+                                        continue;
+                                    }
+                                    Err(e) => {
+                                        report.rpc_rejected_count += 1;
+                                        warn!(market = %lm.cfg.label, err = %e, "Shadow Morpho eth_call RPC error");
+                                        continue;
+                                    }
+                                }
+                            }
                             est_gas_units = sim.gas_used;
+                            exact_gross_usd =
+                                (exact_raw.to::<u128>() as f64) / 10f64.powi(lm.cfg.loan_decimals as i32);
+                            let exact_gas_usd = ((est_gas_units as f64) * (base_fee_wei as f64)
+                                / 1e18)
+                                * self.cfg.risk.eth_price_usd;
+                            exact_net_usd = exact_gross_usd - exact_gas_usd;
+                            if exact_net_usd < self.cfg.risk.min_liq_profit_usd {
+                                continue;
+                            }
                         }
                         Err(e) => {
                             warn!(err = %e, "revm liquidation sim error");
@@ -411,7 +467,7 @@ impl MorphoStrategy {
                     %borrower,
                     hf,
                     debt_usd,
-                    est_net_usd,
+                    exact_net_usd,
                     "MORPHO LIQUIDATION OPPORTUNITY DETECTED"
                 );
 
@@ -421,9 +477,9 @@ impl MorphoStrategy {
                     borrower,
                     health_factor: hf,
                     seized_assets: U256::from(seized_u128),
-                    est_gross_profit_usd: est_gross_usd,
+                    est_gross_profit_usd: exact_gross_usd,
                     est_gas_units,
-                    est_net_profit_usd: est_net_usd,
+                    est_net_profit_usd: exact_net_usd,
                     calldata,
                     guarded_slots,
                     predicted_liq_ts,

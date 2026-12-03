@@ -1,14 +1,14 @@
-use alloy::primitives::{Address, Bytes, U256, address};
+use alloy::primitives::{Address, B256, Bytes, U256, address};
 use axum::{Json, Router, extract::State, routing::get};
 use clap::Parser;
 use rh_common::{ARB_GAS_INFO, BotConfig, Opportunity};
 use rh_executor::{
-    MultiEoaNoncePool, OrderingPolicy, SequencerSubmitter, ShadowMetrics, ShadowRecorder,
-    ShadowSummary, SubmitOutcome,
+    MultiEoaNoncePool, OrderingPolicy, RecordOutcome, SequencerSubmitter, ShadowMetrics,
+    ShadowRecorder, ShadowSummary, SubmitOutcome,
 };
 use rh_feed::{FeedFrameEvent, spawn_dual_feed};
 use rh_state::{CachedRpcDb, RpcClient, StockWhitelist};
-use rh_strategy::{MorphoStrategy, V4ArbStrategy};
+use rh_strategy::{MorphoStrategy, ShadowVerifyContext, V4ArbStrategy};
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
@@ -81,41 +81,65 @@ async fn main() -> anyhow::Result<()> {
     let rpc = RpcClient::new(cfg.network.rpc_url.clone())?;
     let db = CachedRpcDb::new(rpc.clone());
 
-    // Resolve executor address & inject compiled runtime bytecode for Shadow Mode revm verification
-    let (sim_executor, sim_caller, has_executor_code) = if !cfg.contracts.executor.is_zero() {
-        (cfg.contracts.executor, SHADOW_SIM_CALLER, true)
-    } else if let Some(runtime_code) = load_foundry_deployed_bytecode(&cli.executor_artifact) {
-        info!(
-            bytes = runtime_code.len(),
-            addr = %SHADOW_SIM_EXECUTOR,
-            "Loaded RobinhoodArbExecutor compiled runtime bytecode into revm for Shadow Mode verification"
-        );
-        // Note: immutable `owner` is baked into deployed bytecode during constructor; for shadow revm
-        // we patch any placeholder or run with constructor-derived owner if deployed via create.
-        // We store code at SHADOW_SIM_EXECUTOR and also ensure SHADOW_SIM_CALLER has ETH balance.
-        db.insert_account(
-            SHADOW_SIM_EXECUTOR,
-            U256::ZERO,
-            1,
-            runtime_code,
-        );
-        db.insert_account(
-            SHADOW_SIM_CALLER,
-            U256::from(10_000_000_000_000_000_000u128), // 10 ETH
-            0,
-            Bytes::new(),
-        );
-        // Set operators[SHADOW_SIM_CALLER] = true in storage slot 0 (`mapping(address => bool) public operators`)
-        let op_slot = mapping_slot_address(SHADOW_SIM_CALLER, 0);
-        db.insert_storage(SHADOW_SIM_EXECUTOR, op_slot, U256::from(1u64));
-        (SHADOW_SIM_EXECUTOR, SHADOW_SIM_CALLER, true)
-    } else {
-        warn!(
-            artifact = %cli.executor_artifact.display(),
-            "No deployed executor or Foundry artifact found; revm executor simulation disabled"
-        );
-        (Address::ZERO, SHADOW_SIM_CALLER, false)
-    };
+    // Resolve executor address & inject compiled runtime bytecode for Shadow Mode revm + live eth_call verification
+    let (sim_executor, sim_caller, has_executor_code, shadow_ctx) =
+        if !cfg.contracts.executor.is_zero() {
+            (
+                cfg.contracts.executor,
+                SHADOW_SIM_CALLER,
+                true,
+                ShadowVerifyContext {
+                    enabled: shadow_mode,
+                    executor_runtime_code: None,
+                    pinned_slots: Vec::new(),
+                    override_state_diff: Vec::new(),
+                },
+            )
+        } else if let Some(runtime_code) = load_foundry_deployed_bytecode(&cli.executor_artifact) {
+            info!(
+                bytes = runtime_code.len(),
+                addr = %SHADOW_SIM_EXECUTOR,
+                "Loaded RobinhoodArbExecutor compiled runtime bytecode into revm & live eth_call override"
+            );
+            db.insert_account(
+                SHADOW_SIM_EXECUTOR,
+                U256::ZERO,
+                1,
+                runtime_code.clone(),
+            );
+            db.insert_account(
+                SHADOW_SIM_CALLER,
+                U256::from(10_000_000_000_000_000_000u128),
+                0,
+                Bytes::new(),
+            );
+            let op_slot = mapping_slot_address(SHADOW_SIM_CALLER, 0);
+            db.insert_storage(SHADOW_SIM_EXECUTOR, op_slot, U256::from(1u64));
+            let op_slot_b256 = B256::from(op_slot.to_be_bytes::<32>());
+            let one_b256 = B256::from(U256::from(1u64).to_be_bytes::<32>());
+            (
+                SHADOW_SIM_EXECUTOR,
+                SHADOW_SIM_CALLER,
+                true,
+                ShadowVerifyContext {
+                    enabled: shadow_mode,
+                    executor_runtime_code: Some(runtime_code),
+                    pinned_slots: vec![(SHADOW_SIM_EXECUTOR, op_slot, U256::from(1u64))],
+                    override_state_diff: vec![(op_slot_b256, one_b256)],
+                },
+            )
+        } else {
+            warn!(
+                artifact = %cli.executor_artifact.display(),
+                "No deployed executor or Foundry artifact found; revm executor simulation disabled"
+            );
+            (
+                Address::ZERO,
+                SHADOW_SIM_CALLER,
+                false,
+                ShadowVerifyContext::default(),
+            )
+        };
 
     // Initialize hot EOA wallet pool (empty in Shadow Mode)
     let nonce_pool = if shadow_mode {
@@ -233,12 +257,14 @@ async fn main() -> anyhow::Result<()> {
         sim_executor,
         sim_caller,
         has_executor_code,
+        shadow_ctx.clone(),
     ));
     let v4_strat = Arc::new(V4ArbStrategy::new(
         cfg.clone(),
         sim_executor,
         sim_caller,
         has_executor_code,
+        shadow_ctx,
     ));
 
     let watched_oracles = morpho_strat.watched_oracles();
@@ -264,42 +290,59 @@ async fn main() -> anyhow::Result<()> {
                     &cfg_e.risk,
                 ) {
                     Ok(bid) => {
-                        rec_e.record(&opp, &met_e);
+                        let rec_outcome = rec_e.record(&opp, &met_e);
                         if shadow_mode {
-                            info!(
-                                opp = %opp.label(),
-                                gross_usd = format!("{:.4}", opp.est_gross_profit_usd()),
-                                net_usd = format!("{:.4}", opp.est_net_profit_usd()),
-                                gas_usd = format!("{:.5}", bid.est_gas_cost_usd),
-                                guarded_slots = opp.guarded_slots().len(),
-                                "[SHADOW DRY-RUN] Opportunity recorded"
-                            );
-                        } else if let Some(mut lease) = pool_e.try_acquire() {
-                            match sub_e
-                                .submit_conditional(
-                                    &mut lease,
-                                    cfg_e.contracts.executor,
-                                    opp.calldata().clone(),
-                                    opp.est_gas_units().saturating_mul(13) / 10,
-                                    bid,
-                                    opp.guarded_slots(),
-                                    cfg_e.risk.conditional_valid_secs,
-                                )
-                                .await
-                            {
-                                Ok(SubmitOutcome::Accepted { tx_hash, rtt_ms }) => {
-                                    info!(%tx_hash, rtt_ms, opp = %opp.label(), "LIVE TX ACCEPTED");
+                            match rec_outcome {
+                                RecordOutcome::NewUnique => {
+                                    info!(
+                                        opp = %opp.label(),
+                                        gross_usd = format!("{:.4}", opp.est_gross_profit_usd()),
+                                        net_usd = format!("{:.4}", opp.est_net_profit_usd()),
+                                        gas_usd = format!("{:.5}", bid.est_gas_cost_usd),
+                                        guarded_slots = opp.guarded_slots().len(),
+                                        "[SHADOW VERIFIED NEW] Opportunity recorded"
+                                    );
                                 }
-                                Ok(SubmitOutcome::ConditionFailedZeroGas { rtt_ms }) => {
-                                    info!(rtt_ms, opp = %opp.label(), "LIVE TX GUARDED (-32003, 0 gas)");
+                                RecordOutcome::Persisted { sightings, survival_ms } => {
+                                    if sightings == 2 || sightings == 5 || sightings % 10 == 0 {
+                                        info!(
+                                            opp = %opp.label(),
+                                            sightings,
+                                            survival_ms,
+                                            net_usd = format!("{:.4}", opp.est_net_profit_usd()),
+                                            "[SHADOW PERSISTED] Opportunity still open on-chain"
+                                        );
+                                    }
                                 }
-                                Ok(SubmitOutcome::CircuitBroken { reason }) => {
-                                    error!(%reason, "LIVE SUBMISSION CIRCUIT BREAKER TRIPPED");
-                                }
-                                Err(e) => warn!(err = %e, "Live submission error"),
                             }
-                        } else {
-                            warn!(opp = %opp.label(), "All hot EOA wallets busy; skipped");
+                        } else if matches!(rec_outcome, RecordOutcome::NewUnique) {
+                            if let Some(mut lease) = pool_e.try_acquire() {
+                                match sub_e
+                                    .submit_conditional(
+                                        &mut lease,
+                                        cfg_e.contracts.executor,
+                                        opp.calldata().clone(),
+                                        opp.est_gas_units().saturating_mul(13) / 10,
+                                        bid,
+                                        opp.guarded_slots(),
+                                        cfg_e.risk.conditional_valid_secs,
+                                    )
+                                    .await
+                                {
+                                    Ok(SubmitOutcome::Accepted { tx_hash, rtt_ms }) => {
+                                        info!(%tx_hash, rtt_ms, opp = %opp.label(), "LIVE TX ACCEPTED");
+                                    }
+                                    Ok(SubmitOutcome::ConditionFailedZeroGas { rtt_ms }) => {
+                                        info!(rtt_ms, opp = %opp.label(), "LIVE TX GUARDED (-32003, 0 gas)");
+                                    }
+                                    Ok(SubmitOutcome::CircuitBroken { reason }) => {
+                                        error!(%reason, "LIVE SUBMISSION CIRCUIT BREAKER TRIPPED");
+                                    }
+                                    Err(e) => warn!(err = %e, "Live submission error"),
+                                }
+                            } else {
+                                warn!(opp = %opp.label(), "All hot EOA wallets busy; skipped");
+                            }
                         }
                     }
                     Err(reason) => {
@@ -334,6 +377,12 @@ async fn main() -> anyhow::Result<()> {
                         if rep.revm_sims_run > 0 {
                             met_m.revm_sims_total.fetch_add(rep.revm_sims_run, Ordering::Relaxed);
                             met_m.revm_sim_total_us.fetch_add(rep.revm_total_us, Ordering::Relaxed);
+                        }
+                        if rep.rpc_verified_count > 0 {
+                            met_m.rpc_verified_total.fetch_add(rep.rpc_verified_count, Ordering::Relaxed);
+                        }
+                        if rep.rpc_rejected_count > 0 {
+                            met_m.rpc_rejected_total.fetch_add(rep.rpc_rejected_count, Ordering::Relaxed);
                         }
                         {
                             let mut g = met_m.inner.lock();
@@ -385,6 +434,12 @@ async fn main() -> anyhow::Result<()> {
                             met_v.revm_sims_total.fetch_add(rep.revm_sims_run, Ordering::Relaxed);
                             met_v.revm_sim_total_us.fetch_add(rep.revm_total_us, Ordering::Relaxed);
                         }
+                        if rep.rpc_verified_count > 0 {
+                            met_v.rpc_verified_total.fetch_add(rep.rpc_verified_count, Ordering::Relaxed);
+                        }
+                        if rep.rpc_rejected_count > 0 {
+                            met_v.rpc_rejected_total.fetch_add(rep.rpc_rejected_count, Ordering::Relaxed);
+                        }
                         for opp in rep.opportunities {
                             let _ = tx_v.send(opp).await;
                         }
@@ -427,8 +482,12 @@ async fn main() -> anyhow::Result<()> {
                     base_fee_gwei = format!("{:.4}", s.base_fee_gwei),
                     v4_cycles,
                     revm_sims = s.revm_sims_total,
+                    rpc_ok = s.rpc_verified_total,
+                    rpc_rej = s.rpc_rejected_total,
                     cache_hit = format!("{:.1}%", db_h.cache_hit_rate() * 100.0),
                     opps = s.opportunities_detected,
+                    dups = s.duplicate_sightings_suppressed,
+                    max_surv_ms = s.max_opp_survival_ms,
                     lowest_morpho = %lowest,
                     "HEARTBEAT"
                 );
@@ -485,6 +544,16 @@ async fn main() -> anyhow::Result<()> {
             tokio::spawn(async move {
                 if let Ok(rep) = ms.scan(&db_c, &wl_c, seq, fee_wei, "feed_morpho_trigger").await {
                     met_c.morpho_scans_total.fetch_add(1, Ordering::Relaxed);
+                    if rep.revm_sims_run > 0 {
+                        met_c.revm_sims_total.fetch_add(rep.revm_sims_run, Ordering::Relaxed);
+                        met_c.revm_sim_total_us.fetch_add(rep.revm_total_us, Ordering::Relaxed);
+                    }
+                    if rep.rpc_verified_count > 0 {
+                        met_c.rpc_verified_total.fetch_add(rep.rpc_verified_count, Ordering::Relaxed);
+                    }
+                    if rep.rpc_rejected_count > 0 {
+                        met_c.rpc_rejected_total.fetch_add(rep.rpc_rejected_count, Ordering::Relaxed);
+                    }
                     for opp in rep.opportunities {
                         let _ = tx_c.send(opp).await;
                     }
@@ -504,6 +573,16 @@ async fn main() -> anyhow::Result<()> {
             tokio::spawn(async move {
                 if let Ok(rep) = vs.scan(&db_c, seq, fee_wei, "feed_v4_trigger").await {
                     met_c.v4_scans_total.fetch_add(1, Ordering::Relaxed);
+                    if rep.revm_sims_run > 0 {
+                        met_c.revm_sims_total.fetch_add(rep.revm_sims_run, Ordering::Relaxed);
+                        met_c.revm_sim_total_us.fetch_add(rep.revm_total_us, Ordering::Relaxed);
+                    }
+                    if rep.rpc_verified_count > 0 {
+                        met_c.rpc_verified_total.fetch_add(rep.rpc_verified_count, Ordering::Relaxed);
+                    }
+                    if rep.rpc_rejected_count > 0 {
+                        met_c.rpc_rejected_total.fetch_add(rep.rpc_rejected_count, Ordering::Relaxed);
+                    }
                     for opp in rep.opportunities {
                         let _ = tx_c.send(opp).await;
                     }

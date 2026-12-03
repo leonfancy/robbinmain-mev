@@ -5,5 +5,5 @@ pub mod submitter;
 
 pub use nonce_pool::{EoaLease, MultiEoaNoncePool};
 pub use policy::{FeeSnapshot, GasBid, OrderingMode, OrderingPolicy};
-pub use shadow::{ShadowMetrics, ShadowRecorder, ShadowSummary};
+pub use shadow::{RecordOutcome, ShadowMetrics, ShadowRecorder, ShadowSummary};
 pub use submitter::{SequencerSubmitter, SubmitOutcome};

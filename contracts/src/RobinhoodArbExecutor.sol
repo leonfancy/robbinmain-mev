@@ -157,7 +157,11 @@ contract RobinhoodArbExecutor {
     // -------------------------------------------------------------------------
     // Entrypoint 1: Morpho Blue Zero-Capital Native Atomic Liquidation
     // -------------------------------------------------------------------------
-    function execMorphoLiquidation(LiquidatePayload calldata p) external onlyAuthorized {
+    function execMorphoLiquidation(LiquidatePayload calldata p)
+        external
+        onlyAuthorized
+        returns (uint256 netProfit)
+    {
         _checkL2Expiry(p.maxL2Block);
         if (p.checkStockPause && IStockToken(p.market.collateralToken).paused()) {
             revert StockTokenPaused(p.market.collateralToken);
@@ -175,6 +179,9 @@ contract RobinhoodArbExecutor {
             abi.encode(p, loanBalBefore, colBalBefore)
         );
         _setLock(CTX_NONE);
+
+        uint256 loanBalAfter = IERC20(p.market.loanToken).balanceOf(address(this));
+        netProfit = loanBalAfter > loanBalBefore ? loanBalAfter - loanBalBefore : 0;
     }
 
     /// @notice Morpho optimistic liquidation callback: collateral is already transferred to this contract.
@@ -220,24 +227,36 @@ contract RobinhoodArbExecutor {
     // -------------------------------------------------------------------------
     // Entrypoint 2: Uniswap V4 Flash Accounting Multi-Hop Triangular Arb
     // -------------------------------------------------------------------------
-    function execV4TriangularArb(V4TriArbPayload calldata p) external onlyAuthorized {
+    function execV4TriangularArb(V4TriArbPayload calldata p)
+        external
+        onlyAuthorized
+        returns (uint256 netProfit)
+    {
         _checkL2Expiry(p.maxL2Block);
-        _runV4TriArb(p);
+        netProfit = _runV4TriArb(p);
     }
 
-    function _runV4TriArb(V4TriArbPayload memory p) internal {
+    function _runV4TriArb(V4TriArbPayload memory p) internal returns (uint256 netProfit) {
         if (p.keys.length < 2 || p.keys.length != p.zeroForOnes.length || p.amountIn >= 0) {
             revert InvalidPayload();
         }
         _setLock(CTX_V4_TRI_ARB);
-        IPoolManager(UNI_V4_PM).unlock(abi.encode(UNLOCK_MODE_TRI_ARB, abi.encode(p)));
+        bytes memory ret =
+            IPoolManager(UNI_V4_PM).unlock(abi.encode(UNLOCK_MODE_TRI_ARB, abi.encode(p)));
         _setLock(CTX_NONE);
+        if (ret.length == 32) {
+            netProfit = abi.decode(ret, (uint256));
+        }
     }
 
     // -------------------------------------------------------------------------
     // Entrypoint 3: Morpho 0% FlashLoan Cross-DEX Atomic Arbitrage
     // -------------------------------------------------------------------------
-    function execMorphoFlashArb(FlashArbPayload calldata p) external onlyAuthorized {
+    function execMorphoFlashArb(FlashArbPayload calldata p)
+        external
+        onlyAuthorized
+        returns (uint256 netProfit)
+    {
         _checkL2Expiry(p.maxL2Block);
         if (p.borrowAmount == 0 || p.legs.length == 0) revert InvalidPayload();
 
@@ -245,6 +264,9 @@ contract RobinhoodArbExecutor {
         _setLock(CTX_MORPHO_FLASH);
         IMorpho(MORPHO).flashLoan(p.borrowToken, p.borrowAmount, abi.encode(p, balBefore));
         _setLock(CTX_NONE);
+
+        uint256 balAfter = IERC20(p.borrowToken).balanceOf(address(this));
+        netProfit = balAfter > balBefore ? balAfter - balBefore : 0;
     }
 
     /// @notice Morpho 0% flashLoan callback.
@@ -283,8 +305,8 @@ contract RobinhoodArbExecutor {
 
         if (mode == UNLOCK_MODE_TRI_ARB) {
             if (ctx != CTX_V4_TRI_ARB) revert InvalidCallbackContext(CTX_V4_TRI_ARB, ctx);
-            _handleV4TriArb(abi.decode(payload, (V4TriArbPayload)));
-            return "";
+            uint256 profit = _handleV4TriArb(abi.decode(payload, (V4TriArbPayload)));
+            return abi.encode(profit);
         }
 
         if (mode == UNLOCK_MODE_SWAP_EXACT_IN) {
@@ -296,7 +318,7 @@ contract RobinhoodArbExecutor {
         revert InvalidPayload();
     }
 
-    function _handleV4TriArb(V4TriArbPayload memory p) internal {
+    function _handleV4TriArb(V4TriArbPayload memory p) internal returns (uint256 netProfit) {
         int256 nextAmountSpecified = p.amountIn; // negative => ExactInput
         int128 firstDeltaIn = 0;
         int128 finalOutput = 0;
@@ -344,8 +366,9 @@ contract RobinhoodArbExecutor {
             revert InsufficientProfit(actual, p.minProfit);
         }
 
+        netProfit = uint256(netProfitSigned);
         // Extract pure net profit only (0 intermediate ERC-20 transfers; handles native ETH & ERC-20)
-        IPoolManager(UNI_V4_PM).take(p.profitToken, address(this), uint256(netProfitSigned));
+        IPoolManager(UNI_V4_PM).take(p.profitToken, address(this), netProfit);
     }
 
     function _handleV4SwapExactIn(V4ExitPayload memory p) internal {
@@ -563,10 +586,8 @@ contract RobinhoodArbExecutor {
     }
 
     function _ensureMorphoAllowance(address token, uint256 required) internal {
-        if (token != USDG && token != WETH) {
-            if (IERC20(token).allowance(address(this), MORPHO) < required) {
-                token.forceApprove(MORPHO, type(uint256).max);
-            }
+        if (IERC20(token).allowance(address(this), MORPHO) < required) {
+            token.forceApprove(MORPHO, type(uint256).max);
         }
     }
 

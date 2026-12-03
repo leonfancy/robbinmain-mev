@@ -97,7 +97,7 @@ sol! {
     }
 
     interface IRobinhoodArbExecutor {
-        function execMorphoLiquidation(LiquidatePayload calldata p) external;
-        function execV4TriangularArb(V4TriArbPayload calldata p) external;
+        function execMorphoLiquidation(LiquidatePayload calldata p) external returns (uint256 netProfit);
+        function execV4TriangularArb(V4TriArbPayload calldata p) external returns (uint256 netProfit);
     }
 }
