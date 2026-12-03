@@ -35,6 +35,21 @@ impl RpcClient {
         &self.url
     }
 
+    async fn post_json_with_retry(&self, body: &Value) -> anyhow::Result<Value> {
+        let mut delay_ms = 250u64;
+        for attempt in 0..3 {
+            let resp = self.http.post(&self.url).json(body).send().await?;
+            if resp.status().as_u16() == 429 && attempt < 2 {
+                tokio::time::sleep(Duration::from_millis(delay_ms)).await;
+                delay_ms *= 3;
+                continue;
+            }
+            let val: Value = resp.error_for_status()?.json().await?;
+            return Ok(val);
+        }
+        bail!("RPC rate limited (429) after retries")
+    }
+
     pub async fn call(&self, method: &str, params: Value) -> anyhow::Result<Value> {
         let body = json!({
             "jsonrpc": "2.0",
@@ -42,15 +57,7 @@ impl RpcClient {
             "method": method,
             "params": params
         });
-        let resp: Value = self
-            .http
-            .post(&self.url)
-            .json(&body)
-            .send()
-            .await?
-            .error_for_status()?
-            .json()
-            .await?;
+        let resp: Value = self.post_json_with_retry(&body).await?;
         if let Some(err) = resp.get("error") {
             bail!("RPC {method} error: {err}");
         }
@@ -65,28 +72,22 @@ impl RpcClient {
         let mut results = vec![None; calls.len()];
         for (chunk_idx, chunk) in calls.chunks(35).enumerate() {
             let base = chunk_idx * 35;
-            let payload: Vec<Value> = chunk
-                .iter()
-                .enumerate()
-                .map(|(i, (m, p))| {
-                    json!({
-                        "jsonrpc": "2.0",
-                        "id": base + i,
-                        "method": m,
-                        "params": p
+            let payload: Value = Value::Array(
+                chunk
+                    .iter()
+                    .enumerate()
+                    .map(|(i, (m, p))| {
+                        json!({
+                            "jsonrpc": "2.0",
+                            "id": base + i,
+                            "method": m,
+                            "params": p
+                        })
                     })
-                })
-                .collect();
+                    .collect(),
+            );
 
-            let resp_val: Value = self
-                .http
-                .post(&self.url)
-                .json(&payload)
-                .send()
-                .await?
-                .error_for_status()?
-                .json()
-                .await?;
+            let resp_val: Value = self.post_json_with_retry(&payload).await?;
 
             if let Some(arr) = resp_val.as_array() {
                 for item in arr {

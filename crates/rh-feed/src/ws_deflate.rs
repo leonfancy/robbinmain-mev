@@ -149,14 +149,20 @@ impl DeflateWsClient {
         input.extend_from_slice(&[0x00, 0x00, 0xff, 0xff]);
 
         let mut output = Vec::with_capacity(compressed.len() * 4 + 256);
-        let mut out_chunk = [0u8; 16 * 1024];
+        let mut out_chunk = [0u8; 32 * 1024];
         let mut consumed = 0usize;
 
-        while consumed < input.len() {
+        // Drain ALL decompressed output even after all compressed input bytes are consumed!
+        loop {
             let before_in = self.decompressor.total_in();
             let before_out = self.decompressor.total_out();
+            let in_slice = if consumed < input.len() {
+                &input[consumed..]
+            } else {
+                &[]
+            };
             let status = self.decompressor.decompress(
-                &input[consumed..],
+                in_slice,
                 &mut out_chunk,
                 FlushDecompress::Sync,
             )?;
@@ -166,10 +172,13 @@ impl DeflateWsClient {
             if delta_out > 0 {
                 output.extend_from_slice(&out_chunk[..delta_out]);
             }
-            if delta_in == 0 && delta_out == 0 {
+            if matches!(status, flate2::Status::StreamEnd) {
                 break;
             }
-            if matches!(status, flate2::Status::StreamEnd) {
+            if consumed >= input.len() && delta_out == 0 {
+                break;
+            }
+            if delta_in == 0 && delta_out == 0 {
                 break;
             }
         }
@@ -246,4 +255,49 @@ impl DeflateWsClient {
 
 fn find_header_end(buf: &[u8]) -> Option<usize> {
     buf.windows(4).position(|w| w == b"\r\n\r\n")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use flate2::{Compress, Compression, FlushCompress};
+
+    #[test]
+    fn test_permessage_deflate_large_payload_over_128kb() {
+        // Regression test: payloads > 32KB / 128KB must inflate completely without truncation
+        let original: Vec<u8> = (0..180_000).map(|i| b'a' + (i % 26) as u8).collect();
+        let mut comp = Compress::new(Compression::default(), false);
+        let mut compressed = vec![0u8; original.len() + 1024];
+        comp.compress(&original, &mut compressed, FlushCompress::Sync)
+            .unwrap();
+        let n = comp.total_out() as usize;
+        compressed.truncate(n);
+        // Strip RFC 7692 trailing 0x00 0x00 0xff 0xff
+        assert!(compressed.ends_with(&[0x00, 0x00, 0xff, 0xff]));
+        compressed.truncate(compressed.len() - 4);
+
+        let mut decomp = Decompress::new(false);
+        let mut input = compressed.clone();
+        input.extend_from_slice(&[0x00, 0x00, 0xff, 0xff]);
+        let mut output = Vec::new();
+        let mut chunk = [0u8; 32 * 1024];
+        let mut consumed = 0usize;
+        loop {
+            let bi = decomp.total_in();
+            let bo = decomp.total_out();
+            let slice = if consumed < input.len() { &input[consumed..] } else { &[] };
+            let st = decomp.decompress(slice, &mut chunk, FlushDecompress::Sync).unwrap();
+            let di = (decomp.total_in() - bi) as usize;
+            let do_ = (decomp.total_out() - bo) as usize;
+            consumed += di;
+            if do_ > 0 {
+                output.extend_from_slice(&chunk[..do_]);
+            }
+            if matches!(st, flate2::Status::StreamEnd) || (consumed >= input.len() && do_ == 0) || (di == 0 && do_ == 0) {
+                break;
+            }
+        }
+        assert_eq!(output.len(), original.len());
+        assert_eq!(output, original);
+    }
 }

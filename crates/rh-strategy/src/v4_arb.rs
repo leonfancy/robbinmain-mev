@@ -198,8 +198,10 @@ impl V4ArbStrategy {
                 rate_product *= hop_rate;
             }
 
-            // Require > 2 bps gross analytical edge before spending revm cycles
-            if !all_live || rate_product <= 1.0002 {
+            // Require meaningful analytical edge before spending revm cycles
+            // (dynamic-hook pools often charge higher adaptive fees, so require >= 10 bps)
+            let min_rate = if cycle.has_hooks { 1.0010 } else { 1.0003 };
+            if !all_live || rate_product <= min_rate {
                 continue;
             }
 
@@ -301,7 +303,8 @@ impl V4ArbStrategy {
                 };
 
                 if !sim_ok {
-                    continue;
+                    // Larger notional sizes only increase slippage; break early to save CPU & RPC calls
+                    break;
                 }
 
                 let est_gross = notional_usd * spread * 0.65;
