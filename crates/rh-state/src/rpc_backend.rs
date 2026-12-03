@@ -71,8 +71,11 @@ impl RpcClient {
             return Ok(Vec::new());
         }
         let mut results = vec![None; calls.len()];
-        for (chunk_idx, chunk) in calls.chunks(35).enumerate() {
-            let base = chunk_idx * 35;
+        for (chunk_idx, chunk) in calls.chunks(50).enumerate() {
+            if chunk_idx > 0 {
+                tokio::time::sleep(Duration::from_millis(60)).await;
+            }
+            let base = chunk_idx * 50;
             let payload: Value = Value::Array(
                 chunk
                     .iter()

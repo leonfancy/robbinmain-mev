@@ -377,7 +377,11 @@ async fn main() -> anyhow::Result<()> {
         });
     }
 
-    // Spawn periodic Morpho Liquidation scanner (every morpho_poll_interval_secs)
+    // Coordinated scan timestamps so reactive triggers & periodic fallbacks NEVER collide and trigger public RPC 429s
+    let last_morpho_scan_ms = Arc::new(std::sync::atomic::AtomicU64::new(0));
+    let last_v4_scan_ms = Arc::new(std::sync::atomic::AtomicU64::new(0));
+
+    // Spawn periodic Morpho Liquidation scanner (fallback only if no recent reactive scan)
     {
         let ms = Arc::clone(&morpho_strat);
         let db_m = db.clone();
@@ -385,13 +389,19 @@ async fn main() -> anyhow::Result<()> {
         let pol_m = Arc::clone(&policy);
         let met_m = Arc::clone(&metrics);
         let tx_m = opp_tx.clone();
-        let poll_secs = cfg.risk.morpho_poll_interval_secs.max(5);
+        let last_m = Arc::clone(&last_morpho_scan_ms);
+        let poll_secs = cfg.risk.morpho_poll_interval_secs.max(15);
         tokio::spawn(async move {
             let mut iv = tokio::time::interval(Duration::from_secs(poll_secs));
             loop {
                 iv.tick().await;
+                let now = now_ms();
+                if now.saturating_sub(last_m.load(Ordering::Relaxed)) < (poll_secs * 800) {
+                    continue;
+                }
+                last_m.store(now, Ordering::Relaxed);
                 let l2_blk = met_m.latest_feed_seq.load(Ordering::Relaxed);
-                let fee_snap = pol_m.snapshot(now_ms());
+                let fee_snap = pol_m.snapshot(now);
                 match ms
                     .scan(&db_m, &wl_m, l2_blk, fee_snap.base_fee_wei, "periodic_morpho")
                     .await
@@ -434,20 +444,26 @@ async fn main() -> anyhow::Result<()> {
         });
     }
 
-    // Spawn periodic Uniswap V4 Triangular Arb scanner
+    // Spawn periodic Uniswap V4 Triangular Arb scanner (fallback only if no recent reactive scan)
     {
         let vs = Arc::clone(&v4_strat);
         let db_v = db.clone();
         let pol_v = Arc::clone(&policy);
         let met_v = Arc::clone(&metrics);
         let tx_v = opp_tx.clone();
-        let poll_ms = cfg.risk.v4_scan_interval_ms.max(1000);
+        let last_v = Arc::clone(&last_v4_scan_ms);
+        let poll_ms = cfg.risk.v4_scan_interval_ms.max(4000);
         tokio::spawn(async move {
             let mut iv = tokio::time::interval(Duration::from_millis(poll_ms));
             loop {
                 iv.tick().await;
+                let now = now_ms();
+                if now.saturating_sub(last_v.load(Ordering::Relaxed)) < (poll_ms * 8 / 10) {
+                    continue;
+                }
+                last_v.store(now, Ordering::Relaxed);
                 let l2_blk = met_v.latest_feed_seq.load(Ordering::Relaxed);
-                let fee_snap = pol_v.snapshot(now_ms());
+                let fee_snap = pol_v.snapshot(now);
                 match vs
                     .scan(&db_v, l2_blk, fee_snap.base_fee_wei, "periodic_v4")
                     .await
@@ -558,9 +574,10 @@ async fn main() -> anyhow::Result<()> {
             }
         }
 
-        // Reactive Morpho backrun trigger (debounced 2s for public RPC safety; 0ms once on local Nitro)
-        if hit_morpho_or_oracle && last_morpho_trigger.elapsed() >= Duration::from_secs(2) {
+        // Reactive Morpho backrun trigger (debounced 15s for public RPC safety; 0ms once on local Nitro)
+        if hit_morpho_or_oracle && last_morpho_trigger.elapsed() >= Duration::from_secs(15) {
             last_morpho_trigger = Instant::now();
+            last_morpho_scan_ms.store(now_ms(), Ordering::Relaxed);
             let ms = Arc::clone(&morpho_strat);
             let db_c = db.clone();
             let wl_c = whitelist.clone();
@@ -581,6 +598,22 @@ async fn main() -> anyhow::Result<()> {
                     if rep.rpc_rejected_count > 0 {
                         met_c.rpc_rejected_total.fetch_add(rep.rpc_rejected_count, Ordering::Relaxed);
                     }
+                    {
+                        let mut g = met_c.inner.lock();
+                        g.top_risky_positions = rep
+                            .risky_positions
+                            .iter()
+                            .take(12)
+                            .map(|p| rh_executor::shadow::MorphoWatchEntry {
+                                market_label: p.market_label.clone(),
+                                borrower: format!("{:#x}", p.borrower),
+                                health_factor: p.health_factor,
+                                debt_usd: p.debt_usd,
+                                lltv_pct: p.lltv_pct,
+                                predicted_liq_in_hours: p.predicted_liq_in_hours,
+                            })
+                            .collect();
+                    }
                     for opp in rep.opportunities {
                         let _ = tx_c.send(opp).await;
                     }
@@ -588,9 +621,10 @@ async fn main() -> anyhow::Result<()> {
             });
         }
 
-        // Reactive V4 backrun trigger (debounced 1s for public RPC safety)
-        if hit_v4 && last_v4_trigger.elapsed() >= Duration::from_secs(1) {
+        // Reactive V4 backrun trigger (debounced 4s for public RPC safety; 0ms once on local Nitro)
+        if hit_v4 && last_v4_trigger.elapsed() >= Duration::from_secs(4) {
             last_v4_trigger = Instant::now();
+            last_v4_scan_ms.store(now_ms(), Ordering::Relaxed);
             let vs = Arc::clone(&v4_strat);
             let db_c = db.clone();
             let fee_wei = policy.snapshot(now_ms()).base_fee_wei;

@@ -31,8 +31,8 @@ max_base_fee_gwei = 2.0
 conditional_valid_secs = 2
 max_l2_block_delay = 25
 max_consecutive_reverts = 5
-morpho_poll_interval_secs = 20
-v4_scan_interval_ms = 5000
+morpho_poll_interval_secs = 30
+v4_scan_interval_ms = 6000
 whitelist_refresh_secs = 300
 one_way_sequencer_offset_ms = 6
 
