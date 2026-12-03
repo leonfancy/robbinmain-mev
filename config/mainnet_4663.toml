@@ -23,13 +23,13 @@ executor = "0x0000000000000000000000000000000000000000"
 
 [risk]
 shadow_mode = true
-eth_price_usd = 1700.0
-min_arb_profit_usd = 0.50
-min_liq_profit_usd = 10.0
+eth_price_usd = 1580.0
+min_arb_profit_usd = 0.03
+min_liq_profit_usd = 5.0
 max_gas_share_of_gross_profit = 0.30
 max_base_fee_gwei = 2.0
 conditional_valid_secs = 2
-max_l2_block_delay = 15
+max_l2_block_delay = 25
 max_consecutive_reverts = 5
 morpho_poll_interval_secs = 20
 v4_scan_interval_ms = 5000
@@ -255,6 +255,143 @@ irm = "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1"
 lltv = "385000000000000000"
 loan_decimals = 6
 collateral_decimals = 18
+
+[[morpho_markets]]
+id = "0x7c820d6a09502d63be80bb8025ec479d29d7c06e70f8df65a92aaeed23a366e2"
+label = "WETH/USDG"
+loan_token = "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
+collateral_token = "0x0bd7d308f8e1639fab988df18a8011f41eacad73"
+oracle = "0xe994ecc2c3629f3fae3719f39c66681f173784e4"
+irm = "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1"
+lltv = "770000000000000000"
+loan_decimals = 6
+collateral_decimals = 18
+
+[[morpho_markets]]
+id = "0xaba3ac501ce4c6b80c08ed0dba19e1ac0de495f17af3ed692a38e92d176a6c9e"
+label = "PONS/USDG"
+loan_token = "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
+collateral_token = "0x39dbed3a2bd333467115de45665cc57f813c4571"
+oracle = "0x935ceeb089c0e76d6820cea563baa55dc8d053d0"
+irm = "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1"
+lltv = "385000000000000000"
+loan_decimals = 6
+collateral_decimals = 18
+
+[[seed_borrowers]]
+market_id = "0x7c820d6a09502d63be80bb8025ec479d29d7c06e70f8df65a92aaeed23a366e2"
+borrower = "0x51d9ca9097dfae9dd9106a04e6fe16551de691f1"
+label = "WETH/USDG"
+
+[[seed_borrowers]]
+market_id = "0xaba3ac501ce4c6b80c08ed0dba19e1ac0de495f17af3ed692a38e92d176a6c9e"
+borrower = "0x782f3253c020e92fed2ede73109e337e0c3cc155"
+label = "PONS/USDG"
+
+[[seed_borrowers]]
+market_id = "0x8b16891f032a93b771347c9cb470a780e6699dd701553d3402aa3cdba6189c3e"
+borrower = "0x8655bab466d31b19206e87d5926effddcdd7a21c"
+label = "NVDA/USDG"
+
+[[seed_borrowers]]
+market_id = "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c"
+borrower = "0x25b6f5f1525f0074d53570ea2fb4cd9ee545b296"
+label = "NVDA/USDG"
+
+[[seed_borrowers]]
+market_id = "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c"
+borrower = "0x3028a059411475b3814c2a7461bfc1ddf404a565"
+label = "NVDA/USDG"
+
+[[seed_borrowers]]
+market_id = "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c"
+borrower = "0x17826e6fbdff13b2ab252d7d9ce27c90b918e8a1"
+label = "NVDA/USDG"
+
+[[seed_borrowers]]
+market_id = "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c"
+borrower = "0x35efc6f6c5a5df88029cbcc935fb53f6fbe83475"
+label = "NVDA/USDG"
+
+[[seed_borrowers]]
+market_id = "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c"
+borrower = "0xace8a0c39d1b920d63fe7201aaad5173e51f1e60"
+label = "NVDA/USDG"
+
+[[seed_borrowers]]
+market_id = "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c"
+borrower = "0x4c2a9100097de6c2e12d576d72c195a1d74c1ee0"
+label = "NVDA/USDG"
+
+[[seed_borrowers]]
+market_id = "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c"
+borrower = "0xfe5351636729069257311649bd11508bf33febd1"
+label = "NVDA/USDG"
+
+[[seed_borrowers]]
+market_id = "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c"
+borrower = "0xd3c4149c87da4a96b808d8760ac7fbb0e3f9f5ea"
+label = "NVDA/USDG"
+
+[[seed_borrowers]]
+market_id = "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c"
+borrower = "0xd3063905ab3fd7eb4e88436a45ad95f4955aa86a"
+label = "NVDA/USDG"
+
+[[seed_borrowers]]
+market_id = "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c"
+borrower = "0x53d0de5bdad509ba491874ac8afbae709925be37"
+label = "NVDA/USDG"
+
+[[seed_borrowers]]
+market_id = "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589"
+borrower = "0x7e6fb2e33267405fba0af166c4193f1789687396"
+label = "wsNET/USDG"
+
+[[seed_borrowers]]
+market_id = "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589"
+borrower = "0xaf6193fd81b4c8435e6e81c45ee7cdc511fe5f3a"
+label = "wsNET/USDG"
+
+[[seed_borrowers]]
+market_id = "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589"
+borrower = "0x74d09665900a5f29bac25befd30c73a5962d44e7"
+label = "wsNET/USDG"
+
+[[seed_borrowers]]
+market_id = "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589"
+borrower = "0xf52ed80e388a08fb060ba6f98a240ce2ca868124"
+label = "wsNET/USDG"
+
+[[seed_borrowers]]
+market_id = "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589"
+borrower = "0x7943700cb4f7c83410004cf136441574c0b85d25"
+label = "wsNET/USDG"
+
+[[seed_borrowers]]
+market_id = "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589"
+borrower = "0xed57b5a22e58e470e32e33efa6fe2cfd231e04cc"
+label = "wsNET/USDG"
+
+[[seed_borrowers]]
+market_id = "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589"
+borrower = "0x11acd401e769c4ea69bd7bfe2599c41f5d689ce2"
+label = "wsNET/USDG"
+
+[[seed_borrowers]]
+market_id = "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589"
+borrower = "0x9cf5dec27768855d478152128851ebde74f6a3ed"
+label = "wsNET/USDG"
+
+[[seed_borrowers]]
+market_id = "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589"
+borrower = "0xc5236f1c210d2b6927d9d8ec68315c707ddc3fc6"
+label = "wsNET/USDG"
+
+[[seed_borrowers]]
+market_id = "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589"
+borrower = "0x091e3b88f487982641d11868b798fbc83a78dbfa"
+label = "wsNET/USDG"
 
 [[seed_borrowers]]
 market_id = "0x0309c02dabf0be02682af1a2bde9a457f4df0f0b6bc889cde3f948e5315e4114"
@@ -618,11 +755,15 @@ hooks = "0x0000000000000000000000000000000000000000"
 dex = "uniswap-v3-robinhood"
 name = "USDG / WETH 0.01%"
 address = "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca"
+token0 = "0x0bd7d308f8e1639fab988df18a8011f41eacad73"
+token1 = "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
 
 [[v3_exit_pools]]
 dex = "aero-slipstream-robinhood"
 name = "WETH / USDG 0.093%"
 address = "0x7615926023bb149f36095645c2a81dc367d39750"
+token0 = "0x0bd7d308f8e1639fab988df18a8011f41eacad73"
+token1 = "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
 
 [[v3_exit_pools]]
 dex = "uniswap-v3-robinhood"
@@ -633,6 +774,8 @@ address = "0x75ae79fd767a7cc410ab4eed13f8d3498e878d6a"
 dex = "uniswap-v3-robinhood"
 name = "NVDA / USDG 0.05%"
 address = "0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3"
+token0 = "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
+token1 = "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec"
 
 [[v3_exit_pools]]
 dex = "uniswap-v3-robinhood"
@@ -663,16 +806,22 @@ address = "0xee141c6878256984d5b8f88c4b70aa3d29226d50"
 dex = "ramses-v3-robinhood"
 name = "PONS / USDG 0.3%"
 address = "0xf2a0be59ab76b96f957bd5e5b967f2b75e8db269"
+token0 = "0x39dbed3a2bd333467115de45665cc57f813c4571"
+token1 = "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
 
 [[v3_exit_pools]]
 dex = "aero-slipstream-robinhood"
 name = "NVDA / USDG 0.024%"
 address = "0xa1513da56f71b83d98124d645828a14a191b8010"
+token0 = "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
+token1 = "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec"
 
 [[v3_exit_pools]]
 dex = "aero-slipstream-robinhood"
 name = "PONS / USDG 0.288%"
 address = "0xd75790f3a3f639fedb7406df6dabb5bb8605949b"
+token0 = "0x39dbed3a2bd333467115de45665cc57f813c4571"
+token1 = "0x5fc5360d0400a0fd4f2af552add042d716f1d168"
 
 [[v3_exit_pools]]
 dex = "uniswap-v3-robinhood"

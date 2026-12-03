@@ -269,7 +269,31 @@ async fn main() -> anyhow::Result<()> {
 
     let watched_oracles = morpho_strat.watched_oracles();
     let morpho_addr = cfg.contracts.morpho;
+    let steakhouse_addr = cfg.contracts.steakhouse_vault;
     let v4_pm_addr = cfg.contracts.uni_v4_pool_manager;
+    let v4_posm_addr = cfg.contracts.uni_v4_position_manager;
+
+    // Empirically verified top live V4/V3 routers & aggregators on Robinhood Chain 4663
+    // (Retail swaps call routers, NOT PoolManager directly!)
+    let watched_v4_routers: std::collections::HashSet<Address> = [
+        v4_pm_addr,
+        v4_posm_addr,
+        address!("8876789976decbfcbbbe364623c63652db8c0904"),
+        address!("53bf6b0684ec7ef91e1387da3d1a1769bc5a6f77"),
+        address!("29d8d0a5c38716ebb4ae1786a46cf0ab74d480db"),
+        address!("204faca1764b154221e35c0d20abb3c525710498"),
+        address!("278d858f05b94576c1e6f73285886876ff6ef8d2"),
+        address!("520ed467860d840ec6ca20f1dacb9c0fa5168aa7"),
+        address!("00000000000225448ac7aec97c78cdbf0275752e"),
+        address!("f30df313cfdef669e36110d3580a23cc4ac1def0"),
+        address!("e434b49f62f74870c0ad49e12bfa2fa0c0df245d"),
+        address!("e8852602f84e04e284286d8db01a41edd0ccefb0"),
+        address!("b300000b72deaeb607a12d5f54773d1c19c7028d"),
+    ]
+    .into_iter()
+    .collect();
+    // Chainlink/Chronicle OCR2 transmit(...) selector verified on live Chain 4663 NVDA oracle pushes
+    const OCR2_TRANSMIT_SEL: [u8; 4] = [0x6f, 0xad, 0xcf, 0x72];
 
     // Channel for strategy opportunities -> executor/shadow handler
     let (opp_tx, mut opp_rx) = mpsc::channel::<Opportunity>(256);
@@ -521,11 +545,14 @@ async fn main() -> anyhow::Result<()> {
         let mut hit_v4 = false;
 
         for tx in &ev.txs {
+            if tx.selector == Some(OCR2_TRANSMIT_SEL) {
+                hit_morpho_or_oracle = true;
+            }
             if let Some(to) = tx.to {
-                if to == morpho_addr || watched_oracles.contains(&to) {
+                if to == morpho_addr || to == steakhouse_addr || watched_oracles.contains(&to) {
                     hit_morpho_or_oracle = true;
                 }
-                if to == v4_pm_addr {
+                if watched_v4_routers.contains(&to) {
                     hit_v4 = true;
                 }
             }

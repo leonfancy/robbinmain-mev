@@ -104,6 +104,10 @@ pub struct V3ExitPoolConfig {
     pub dex: String,
     pub name: String,
     pub address: Address,
+    #[serde(default)]
+    pub token0: Option<Address>,
+    #[serde(default)]
+    pub token1: Option<Address>,
 }
 
 impl BotConfig {

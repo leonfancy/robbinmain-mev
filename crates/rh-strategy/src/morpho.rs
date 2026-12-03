@@ -495,10 +495,36 @@ impl MorphoStrategy {
         Ok(report)
     }
 
-    /// Build V4 direct/2-hop exit legs converting `collateral -> loan_token` using verified V4 pools.
+    /// Build direct V3/CL + V4 (1-hop / 2-hop) exit legs converting `collateral -> loan_token`.
+    /// Forensics on Chain 4663 show large stock/WETH Morpho liquidations ($12k-$20k net) exit primarily via deep V3/Aero pools.
     fn build_exit_legs(&self, collateral: Address, loan_token: Address) -> Vec<SwapLeg> {
         let mut legs = Vec::new();
-        // Match direct V4 pool (accounting for WETH <-> native ETH address(0))
+
+        // 1) Prefer verified direct V3/Aero/Ramses CL exit pools when token0/token1 match
+        for p in &self.cfg.v3_exit_pools {
+            if let (Some(t0), Some(t1)) = (p.token0, p.token1) {
+                let matched = (t0 == collateral && t1 == loan_token)
+                    || (t1 == collateral && t0 == loan_token);
+                if matched {
+                    legs.push(SwapLeg {
+                        kind: 1, // V3_CL_EXACT_IN
+                        bps: 10_000,
+                        tokenIn: collateral,
+                        tokenOut: loan_token,
+                        target: p.address,
+                        zeroForOne: collateral < loan_token,
+                        v4Keys: Vec::new(),
+                        v4ZeroForOnes: Vec::new(),
+                        v4HookDatas: Vec::new(),
+                        rawCallData: Bytes::new(),
+                        needsApprove: false,
+                    });
+                    return legs;
+                }
+            }
+        }
+
+        // 2) Match direct V4 pool (accounting for WETH <-> native ETH address(0))
         let col_match = |c: Address| {
             c == collateral || (collateral == self.cfg.contracts.weth && c.is_zero())
         };
