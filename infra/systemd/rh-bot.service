@@ -1,0 +1,15 @@
+[Unit]
+Description=Robinhood Chain (4663) MEV Engine (Shadow Mode)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/rh-mev
+ExecStart=/opt/rh-mev/rh-bot --config /opt/rh-mev/config/mainnet_4663.toml --executor-artifact /opt/rh-mev/RobinhoodArbExecutor.json --shadow --shadow-log /opt/rh-mev/logs/shadow_opportunities.jsonl --metrics-addr 127.0.0.1:9108
+Restart=always
+RestartSec=3
+Environment=RUST_LOG=info
+
+[Install]
+WantedBy=multi-user.target

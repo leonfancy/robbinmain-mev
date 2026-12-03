@@ -1,0 +1,17 @@
+[package]
+name = "rh-strategy"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+rh-common = { path = "../rh-common" }
+rh-state = { path = "../rh-state" }
+alloy.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+dashmap.workspace = true
+parking_lot.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+hex.workspace = true

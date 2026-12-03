@@ -1,0 +1,4002 @@
+{
+  "snapshotBlock": 128781528,
+  "snapshotTimestamp": 1796280523,
+  "morphoTotalLiquidations": 743,
+  "recentLiquidations": [
+    {
+      "block": 124435411,
+      "marketId": "0x3113568ba30e665543862dbcfb32283973677720a24608b731fca833c2646598",
+      "liquidator": "0x6d07b97c82e695f8b679c539035211564d911a33",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000148576590",
+      "seizedAssets": "2119033365697922",
+      "txHash": "0x2d9b9e6e9b07c540ea688c8e0110a8d79d804e4eabb3d777aeb6ee34e6afd231"
+    },
+    {
+      "block": 124436028,
+      "marketId": "0x3113568ba30e665543862dbcfb32283973677720a24608b731fca833c2646598",
+      "liquidator": "0xcdd9f7be6d6658a3a56084ac1c19f6305def2443",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1488000002228477",
+      "seizedAssets": "2102080893707143",
+      "txHash": "0xd163c16457c78c98a90dc1e2bd3b301e200192a6e3f4b824ad80731c341eacc2"
+    },
+    {
+      "block": 124439477,
+      "marketId": "0x3113568ba30e665543862dbcfb32283973677720a24608b731fca833c2646598",
+      "liquidator": "0x5e76996acbd304093a9c2f6f7f9b3d3de96dfd28",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000090826727",
+      "seizedAssets": "2119033284115339",
+      "txHash": "0xbd00e2397a578baa3a4d1ab3f011aef4d51ed53e3b8c28da1a0e3234e384b145"
+    },
+    {
+      "block": 124446540,
+      "marketId": "0x3113568ba30e665543862dbcfb32283973677720a24608b731fca833c2646598",
+      "liquidator": "0x5e76996acbd304093a9c2f6f7f9b3d3de96dfd28",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000089712149",
+      "seizedAssets": "2119033282540787",
+      "txHash": "0xecebfdc2bc14260eee63dbc9ea07b957af2f322405cdad86ab6ac823e9a1d633"
+    },
+    {
+      "block": 124451272,
+      "marketId": "0x3113568ba30e665543862dbcfb32283973677720a24608b731fca833c2646598",
+      "liquidator": "0x5e76996acbd304093a9c2f6f7f9b3d3de96dfd28",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000187680588",
+      "seizedAssets": "2112676056592375",
+      "txHash": "0xe1f1c0724690c42fcd3f3c46b8666a70f154adc7ab47364617f7d90b9b0b4c5d"
+    },
+    {
+      "block": 124463793,
+      "marketId": "0x3113568ba30e665543862dbcfb32283973677720a24608b731fca833c2646598",
+      "liquidator": "0x5e76996acbd304093a9c2f6f7f9b3d3de96dfd28",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000109743917",
+      "seizedAssets": "2119033310839442",
+      "txHash": "0x772ba531981abdb7046b2cb2badf8f54392ffba685b9e3339878aa5568972120"
+    },
+    {
+      "block": 124821436,
+      "marketId": "0x3e6f541b44f14d302c5c930b262a3bc3a73b2c567d3549911425c8c6a3199249",
+      "liquidator": "0x5e76996acbd304093a9c2f6f7f9b3d3de96dfd28",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000177563834",
+      "seizedAssets": "2119033406647877",
+      "txHash": "0xa87d12572722c7559061fdcaa0818dcb29883eaa3a0182c97993a008a0744900"
+    },
+    {
+      "block": 124824233,
+      "marketId": "0x3e6f541b44f14d302c5c930b262a3bc3a73b2c567d3549911425c8c6a3199249",
+      "liquidator": "0x5e76996acbd304093a9c2f6f7f9b3d3de96dfd28",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000178760010",
+      "seizedAssets": "2119033408337700",
+      "txHash": "0x6663e75b811df999af6cbebfd6c40e502e543c5dd0881f8c832e987aeeefc866"
+    },
+    {
+      "block": 124839062,
+      "marketId": "0x3113568ba30e665543862dbcfb32283973677720a24608b731fca833c2646598",
+      "liquidator": "0x6d07b97c82e695f8b679c539035211564d911a33",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000139333905",
+      "seizedAssets": "2119033352640885",
+      "txHash": "0xe81f1117f6ec09f803e784118a31ec55126df4379f69828becbbc4ead0e67465"
+    },
+    {
+      "block": 124902514,
+      "marketId": "0x3e6f541b44f14d302c5c930b262a3bc3a73b2c567d3549911425c8c6a3199249",
+      "liquidator": "0x5e76996acbd304093a9c2f6f7f9b3d3de96dfd28",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000209867705",
+      "seizedAssets": "2119033452283192",
+      "txHash": "0x838f4d95cfaf579e1667192430653528e522a0dd082b16ffe32a94761a755e04"
+    },
+    {
+      "block": 124905005,
+      "marketId": "0x3113568ba30e665543862dbcfb32283973677720a24608b731fca833c2646598",
+      "liquidator": "0x5e76996acbd304093a9c2f6f7f9b3d3de96dfd28",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000188266498",
+      "seizedAssets": "2112676057417600",
+      "txHash": "0x0adafca9fa3a521f5756154c417dc98bff35d2867a2faef3aa68312299bca20b"
+    },
+    {
+      "block": 124914466,
+      "marketId": "0x3113568ba30e665543862dbcfb32283973677720a24608b731fca833c2646598",
+      "liquidator": "0x6d07b97c82e695f8b679c539035211564d911a33",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000174760490",
+      "seizedAssets": "2119033402687624",
+      "txHash": "0xdf1fc1506ebcf2e2d77ce8cb2262f018027192ec3e3190e4125686b1cb905cf5"
+    },
+    {
+      "block": 124947850,
+      "marketId": "0x3113568ba30e665543862dbcfb32283973677720a24608b731fca833c2646598",
+      "liquidator": "0x6d07b97c82e695f8b679c539035211564d911a33",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000173692944",
+      "seizedAssets": "2119033401179513",
+      "txHash": "0x2aff11b19c8e5f2c9527ea6422a0e48bd00fa1bdd39916bea3aa8eafd49b40a8"
+    },
+    {
+      "block": 125025616,
+      "marketId": "0x3113568ba30e665543862dbcfb32283973677720a24608b731fca833c2646598",
+      "liquidator": "0x6d07b97c82e695f8b679c539035211564d911a33",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000167974169",
+      "seizedAssets": "2119033393100664",
+      "txHash": "0x0414e09e81d7dc585d96f29e207eb5fa3d97e77730db54ee5c50f5767c48f687"
+    },
+    {
+      "block": 125028255,
+      "marketId": "0x3113568ba30e665543862dbcfb32283973677720a24608b731fca833c2646598",
+      "liquidator": "0x6d07b97c82e695f8b679c539035211564d911a33",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000165763898",
+      "seizedAssets": "2119033389978239",
+      "txHash": "0xc59b8a2b2cb01980282e58c6ad8894922c50707a7b9316029419ec43b894c2fc"
+    },
+    {
+      "block": 125030289,
+      "marketId": "0x3e6f541b44f14d302c5c930b262a3bc3a73b2c567d3549911425c8c6a3199249",
+      "liquidator": "0x5e76996acbd304093a9c2f6f7f9b3d3de96dfd28",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000193946834",
+      "seizedAssets": "2119033429791957",
+      "txHash": "0xe732893d8151455848765fb91903bbfd1276022503bce8e533fc9c62ab0043ac"
+    },
+    {
+      "block": 125034357,
+      "marketId": "0x3e6f541b44f14d302c5c930b262a3bc3a73b2c567d3549911425c8c6a3199249",
+      "liquidator": "0x5e76996acbd304093a9c2f6f7f9b3d3de96dfd28",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1500000196276491",
+      "seizedAssets": "2119033433083036",
+      "txHash": "0x3603969dc9697e6999e03fa2b463749557eda48eef6ccf3e9ba79ad9cf3965c6"
+    },
+    {
+      "block": 125035616,
+      "marketId": "0x3113568ba30e665543862dbcfb32283973677720a24608b731fca833c2646598",
+      "liquidator": "0xcca951f6e4bc8045c1436b68eefe16895201641f",
+      "borrower": "0xf1086efa6eaca70c6c540273b7c133e34ddf5771",
+      "repaidAssets": "1496996942441007",
+      "seizedAssets": "2114790770114577",
+      "txHash": "0x43bcd902a5909af3b13408522fd80aa7eb3c8755d32006da24ce830ab3e7cfda"
+    },
+    {
+      "block": 126574586,
+      "marketId": "0x7c1e38bf461da47df9805ae9b7e97a12ec023625a1f92d2a403b3b9a92260894",
+      "liquidator": "0x9a8ff383b5e3cd506818295cb902488ebb6fdd86",
+      "borrower": "0x6307026274ae2ea83235c572d21954b2be1d149d",
+      "repaidAssets": "2697555",
+      "seizedAssets": "56770582741875233470",
+      "txHash": "0xc65035dfd15289afaf9f88b190548fbf226c5453c5c6328c89e5175daea469e5"
+    },
+    {
+      "block": 128763765,
+      "marketId": "0x127353ba63e08f74d8e9ce8a1c2b41b5f89c7167135b1c09fbed34a71b4cb06b",
+      "liquidator": "0x5e76996acbd304093a9c2f6f7f9b3d3de96dfd28",
+      "borrower": "0xc31bd8a6cfcaacec6f26f7120ddd81f680047195",
+      "repaidAssets": "101677588",
+      "seizedAssets": "67707956071436545",
+      "txHash": "0xaa9f4789cff6d237e23e98ca0415da34eab9a37f61d3b97399aacafa1f612edf"
+    }
+  ],
+  "morphoMarkets": [
+    {
+      "id": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+      "oracle": "0xe64849bd4ad03dfabbe02bb521de19997a19055f",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 915000000000000000,
+      "totalSupplyAssets": 328183994105332,
+      "totalSupplyShares": 322803860155147305761,
+      "totalBorrowAssets": 293607328658178,
+      "totalBorrowShares": 288204784786210030990,
+      "lastUpdate": 1796280469,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "USDe",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "1000000000000000000000000",
+      "borrowHuman": 293607328.658178,
+      "supplyHuman": 328183994.105332,
+      "utilizationPct": 89.46424381804053
+    },
+    {
+      "id": "0x919a9b6b94dae7c86620eaf7a08e597aae8a4c3a9e9c7671771fbaf62b6b61c7",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x40858070814a57fdf33a613ae84fe0a8b4a874f7",
+      "oracle": "0x152c638fad68913739ee19ba8ef47faeb09dca91",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 915000000000000000,
+      "totalSupplyAssets": 85409035526221,
+      "totalSupplyShares": 83984973976015721655,
+      "totalBorrowAssets": 76880710013631,
+      "totalBorrowShares": 75446602753669387441,
+      "lastUpdate": 1796280303,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "syrupUSDG",
+      "loanDecimals": 6,
+      "collateralDecimals": 6,
+      "oraclePrice": "1021404846145617571000000000000000000",
+      "borrowHuman": 76880710.013631,
+      "supplyHuman": 85409035.526221,
+      "utilizationPct": 90.01472682597877
+    },
+    {
+      "id": "0x93ed7865910b09f5a2e0dbfd4670c2d3bc1da9647f7c68e7975f37f497898cdb",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0xfed493f38c1aacb4ea4e6a11f8b9287849ee0096",
+      "oracle": "0xd32146a0c1e4b79fd8d9ebcd4adc66b2b7397d4d",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 915000000000000000,
+      "totalSupplyAssets": 62169070973276,
+      "totalSupplyShares": 61821785963718952527,
+      "totalBorrowAssets": 56042112309508,
+      "totalBorrowShares": 55696262030376308024,
+      "lastUpdate": 1796280303,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "mGLO",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "996856390000000000000000",
+      "borrowHuman": 56042112.309508,
+      "supplyHuman": 62169070.973276,
+      "utilizationPct": 90.14468357360248
+    },
+    {
+      "id": "0x1efd13a2d1dc66a2466e7c25820537028e604791f00454d9c686fdfbf70f404d",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0xfed493f38c1aacb4ea4e6a11f8b9287849ee0096",
+      "oracle": "0xcb6edd02fdb9b0f2893e590ebed889214f4df650",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 915000000000000000,
+      "totalSupplyAssets": 21460795939243,
+      "totalSupplyShares": 21170403623819407750,
+      "totalBorrowAssets": 19322965488026,
+      "totalBorrowShares": 19032021448057656189,
+      "lastUpdate": 1796280303,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "mGLO",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "956168370000000000000000",
+      "borrowHuman": 19322965.488026,
+      "supplyHuman": 21460795.939243,
+      "utilizationPct": 90.03843819553876
+    },
+    {
+      "id": "0x0309c02dabf0be02682af1a2bde9a457f4df0f0b6bc889cde3f948e5315e4114",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0xde770c84fe66e063336b31737cfe9790f18c4087",
+      "oracle": "0xe694c531f65c4babc88a52d7178476e095e51574",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 915000000000000000,
+      "totalSupplyAssets": 4645437895424,
+      "totalSupplyShares": 4584707159589379643,
+      "totalBorrowAssets": 4184711348093,
+      "totalBorrowShares": 4122626193338619142,
+      "lastUpdate": 1796280303,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "spUSDG",
+      "loanDecimals": 6,
+      "collateralDecimals": 6,
+      "oraclePrice": "1016046590000000000000000000000000000",
+      "borrowHuman": 4184711.348093,
+      "supplyHuman": 4645437.895424,
+      "utilizationPct": 90.08217184896951
+    },
+    {
+      "id": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x63c12667638f2ae6fc6ae09b43d98ec84a8586ea",
+      "oracle": "0xcde9599059f8ae6d6b9f33a0af7877827ec75f16",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 901357886635,
+      "totalSupplyShares": 801568519775110079,
+      "totalBorrowAssets": 588773485671,
+      "totalBorrowShares": 515425912022867101,
+      "lastUpdate": 1796275389,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "wsNET",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "702370313032993422342000000",
+      "borrowHuman": 588773.485671,
+      "supplyHuman": 901357.886635,
+      "utilizationPct": 65.32072270083998
+    },
+    {
+      "id": "0x9b4b47cdf7e295341c6c6cdfd3efb9805c4a5b3d580dba0c0c39d3a4232b297b",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea",
+      "oracle": "0x872f9d8955b34e841227a92de755cd63042ab7a5",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 628650661461,
+      "totalSupplyShares": 604905403026976150,
+      "totalBorrowAssets": 535596899420,
+      "totalBorrowShares": 513469112192393500,
+      "lastUpdate": 1796269698,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "SPCX",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "140272765802731293841907653",
+      "borrowHuman": 535596.89942,
+      "supplyHuman": 628650.661461,
+      "utilizationPct": 85.19785824694104
+    },
+    {
+      "id": "0x7fa81b10e5d21b2e4c571f862442bc11aff2ed14f02335868d0ff933fd40d0ba",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3",
+      "oracle": "0x12ec3474d1e321e0aab065278b97fbc7eda5f424",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 305274151573,
+      "totalSupplyShares": 294098167437060293,
+      "totalBorrowAssets": 269543266711,
+      "totalBorrowShares": 258724933132902067,
+      "lastUpdate": 1796277385,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "GOOGL",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "291231062011699079030633570",
+      "borrowHuman": 269543.266711,
+      "supplyHuman": 305274.151573,
+      "utilizationPct": 88.29547648306027
+    },
+    {
+      "id": "0x8b16891f032a93b771347c9cb470a780e6699dd701553d3402aa3cdba6189c3e",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+      "oracle": "0xed29d310cfa91778a5850538da28ed42234cb78c",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 250744968147,
+      "totalSupplyShares": 240547606517705071,
+      "totalBorrowAssets": 214180374487,
+      "totalBorrowShares": 204584490028678557,
+      "lastUpdate": 1796266658,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "NVDA",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "152699926934694912350508886",
+      "borrowHuman": 214180.374487,
+      "supplyHuman": 250744.968147,
+      "utilizationPct": 85.41761618180753
+    },
+    {
+      "id": "0xeb1739b2a69dd22a4285d366a06698a01018b37c24d2994fefe19cc72f313613",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+      "oracle": "0xae67ae490e82f186f34977cb6ed117b2585ecf6f",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 770000000000000000,
+      "totalSupplyAssets": 230841392693,
+      "totalSupplyShares": 229480649799895897,
+      "totalBorrowAssets": 208451891175,
+      "totalBorrowShares": 207063126192480420,
+      "lastUpdate": 1796280303,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "SPY",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "738962353490000000000000000",
+      "borrowHuman": 208451.891175,
+      "supplyHuman": 230841.392693,
+      "utilizationPct": 90.30091559542089
+    },
+    {
+      "id": "0xdeb4782d012d5fd3b24962538c2f6559049d70bda4dabd2e4212dacb96c28d45",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0xaf3d76f1834a1d425780943c99ea8a608f8a93f9",
+      "oracle": "0xd625d488d552775d2867194c618b945e5ddfe097",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 235100274321,
+      "totalSupplyShares": 227106962541241387,
+      "totalBorrowAssets": 204429493323,
+      "totalBorrowShares": 196784538696361361,
+      "lastUpdate": 1796128568,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "AAPL",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "351462130941824502175443898",
+      "borrowHuman": 204429.493323,
+      "supplyHuman": 235100.274321,
+      "utilizationPct": 86.95417047615909
+    },
+    {
+      "id": "0x127353ba63e08f74d8e9ce8a1c2b41b5f89c7167135b1c09fbed34a71b4cb06b",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+      "oracle": "0x5e3645ed6ace5b212ad7cf51c75154897e2f80ad",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 860000000000000000,
+      "totalSupplyAssets": 218003467666,
+      "totalSupplyShares": 215757720556449560,
+      "totalBorrowAssets": 197844646992,
+      "totalBorrowShares": 195530131274638293,
+      "lastUpdate": 1796280303,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "WETH",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "1602200000000000000000000000",
+      "borrowHuman": 197844.646992,
+      "supplyHuman": 218003.467666,
+      "utilizationPct": 90.75298164298697
+    },
+    {
+      "id": "0xf5ff7d546af5e72f3912d2aa723088fd0bf66fddc158714995637714d9db6e4c",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+      "oracle": "0x37cf511fa79b8446f1c23d6a81df117f28240be0",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 124326669875,
+      "totalSupplyShares": 123990307996488844,
+      "totalBorrowAssets": 106894472509,
+      "totalBorrowShares": 106571300639320380,
+      "lastUpdate": 1796279563,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "NVDA",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "152413095986375280044671750",
+      "borrowHuman": 106894.472509,
+      "supplyHuman": 124326.669875,
+      "utilizationPct": 85.97871447572221
+    },
+    {
+      "id": "0x7508bd22c3b5623163666c34ef911c0bc36e36b4fce1a9093b7f22237e9016b0",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0xd5f3879160bc7c32ebb4dc785f8a4f505888de68",
+      "oracle": "0xb245b8073ff100341b53458231e706b678a8acf8",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 770000000000000000,
+      "totalSupplyAssets": 155358800243,
+      "totalSupplyShares": 155125436172989229,
+      "totalBorrowAssets": 57190824361,
+      "totalBorrowShares": 57091272100965799,
+      "lastUpdate": 1796280303,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "QQQ",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "668448752540000000000000000",
+      "borrowHuman": 57190.824361,
+      "supplyHuman": 155358.800243,
+      "utilizationPct": 36.81209192626785
+    },
+    {
+      "id": "0x93db9cc0b3b75f9f3568a7723f9ba4045c8f9ecb1392b6eca5c3ac4759c2e6c7",
+      "loanToken": "0x66402e9d09522e86a817b1940b32db1551f3041c",
+      "collateralToken": "0x832a387d280c2ae29e5fb74fe49cde0c6f4692d9",
+      "oracle": "0xb99c9e43e0f1aefbe882520569a547b54a088543",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 51581909614986373105814,
+      "totalSupplyShares": 51581909614986373105814000000,
+      "totalBorrowAssets": 48624071589306778533782,
+      "totalBorrowShares": 48624071589306778533782000000,
+      "lastUpdate": 1792749382,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "PONS",
+      "loanDecimals": 18,
+      "collateralDecimals": 18,
+      "oraclePrice": "261073200000000000000000000000000000",
+      "borrowHuman": 48624.071589306775,
+      "supplyHuman": 51581.909614986376,
+      "utilizationPct": 94.26574539842116
+    },
+    {
+      "id": "0x7408b08b03e05ffd2d21c797489a0e77a28e4bb36acb4e827c69e805d06272b4",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3",
+      "oracle": "0x75e5f0e2fa72e6633371868ec62ddeaf534914d0",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 770000000000000000,
+      "totalSupplyAssets": 24432158409,
+      "totalSupplyShares": 24184518499280016,
+      "totalBorrowAssets": 22072753843,
+      "totalBorrowShares": 21820835362896000,
+      "lastUpdate": 1796280303,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "GOOGL",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "291181435840000000000000000",
+      "borrowHuman": 22072.753843,
+      "supplyHuman": 24432.158409,
+      "utilizationPct": 90.34303672028062
+    },
+    {
+      "id": "0x819f9f946395e3e7b73d861e13851472d60edeea5a92df65284d36bdfcd419ac",
+      "loanToken": "0x66402e9d09522e86a817b1940b32db1551f3041c",
+      "collateralToken": "0xf874e5d4a58e972e1bc5e3aaf2c1ee8437f0c72f",
+      "oracle": "0xeb9f819713a93fcedfdb0341fae6f7357f1a1a02",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 915000000000000000,
+      "totalSupplyAssets": 21310954701120499606575,
+      "totalSupplyShares": 21308967385096812478704756531,
+      "totalBorrowAssets": 19150677499662929600993,
+      "totalBorrowShares": 19150677499662929600993000000,
+      "lastUpdate": 1792749382,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "USDe",
+      "loanDecimals": 18,
+      "collateralDecimals": 18,
+      "oraclePrice": "1000000000000000000000000000000000000",
+      "borrowHuman": 19150.67749966293,
+      "supplyHuman": 21310.9547011205,
+      "utilizationPct": 89.86306699181344
+    },
+    {
+      "id": "0x50bc39b5722fb5634c436d74c6787f3c125b879e7b73cf9e9ecc01bbb57b8e55",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+      "oracle": "0xe8dab19184f72b5a5a9d51a6c50a1b04b0669ce7",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 9482618223,
+      "totalSupplyShares": 9470367704945188,
+      "totalBorrowAssets": 9482618223,
+      "totalBorrowShares": 9469183718482891,
+      "lastUpdate": 1795820780,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "SPY",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "738944995672051663506424234",
+      "borrowHuman": 9482.618223,
+      "supplyHuman": 9482.618223,
+      "utilizationPct": 100.0
+    },
+    {
+      "id": "0x10151e2ac82a820153520d9d77d56de1c84775e23b79bdc11e2e34282d9afa10",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x4a0e65a3eccec6dbe60ae065f2e7bb85fae35eea",
+      "oracle": "0xb9bde79161100a218d8b036cbf69cbcdfb71440a",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 10053970711,
+      "totalSupplyShares": 9957169320577141,
+      "totalBorrowAssets": 9052033331,
+      "totalBorrowShares": 8954106747640631,
+      "lastUpdate": 1796280303,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "SPCX",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "140276060810000000000000000",
+      "borrowHuman": 9052.033331,
+      "supplyHuman": 10053.970711,
+      "utilizationPct": 90.03441119135363
+    },
+    {
+      "id": "0x9eb061674020355c26a343c01eacf31b39a1dbb79f35a0596412bb7f14e33cee",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0xd51f5d3bb4ac528f58b08e574daa56e9bf58c230",
+      "oracle": "0x267dd757fbb8b4c064a6bcf6a1cccd5014c39b1b",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 385000000000000000,
+      "totalSupplyAssets": 17255732300,
+      "totalSupplyShares": 13924998620779177,
+      "totalBorrowAssets": 5161433083,
+      "totalBorrowShares": 4076610882517417,
+      "lastUpdate": 1796257668,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "STEERUV417",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "1352871238209859941557972803",
+      "borrowHuman": 5161.433083,
+      "supplyHuman": 17255.7323,
+      "utilizationPct": 29.911411427030544
+    },
+    {
+      "id": "0xf206a9c037a19cb4e5abb64b7d8d7358200a7e8bd2461891d2cc705e2219c09d",
+      "loanToken": "0x66402e9d09522e86a817b1940b32db1551f3041c",
+      "collateralToken": "0xb3d555cf304df0464f697ffe32c6c0d2d3105191",
+      "oracle": "0xb7d045d2adb147a29a73443a95f68918cd57e1fc",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 5493394204868445802215,
+      "totalSupplyShares": 5492425316830514724037996299,
+      "totalBorrowAssets": 5076741597378594542673,
+      "totalBorrowShares": 5076741597378594542673000000,
+      "lastUpdate": 1792749382,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "AI",
+      "loanDecimals": 18,
+      "collateralDecimals": 18,
+      "oraclePrice": "18490265649647800000000000000000000",
+      "borrowHuman": 5076.741597378595,
+      "supplyHuman": 5493.394204868446,
+      "utilizationPct": 92.4153885202595
+    },
+    {
+      "id": "0x7c820d6a09502d63be80bb8025ec479d29d7c06e70f8df65a92aaeed23a366e2",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+      "oracle": "0xe994ecc2c3629f3fae3719f39c66681f173784e4",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 770000000000000000,
+      "totalSupplyAssets": 4618388788,
+      "totalSupplyShares": 4614449821983423,
+      "totalBorrowAssets": 4380779057,
+      "totalBorrowShares": 4987371340259589,
+      "lastUpdate": 1796272524,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "WETH",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "1602162365206041310089625994",
+      "borrowHuman": 4380.779057,
+      "supplyHuman": 4618.388788,
+      "utilizationPct": 94.8551379732823
+    },
+    {
+      "id": "0x2338841846c6796db46f3c8639df54abcfd7198a22935a168932ea28073377ac",
+      "loanToken": "0xab7c5de616fe66ce2ca8592889a0deb992b8b7d3",
+      "collateralToken": "0x1149b3d6afff8377d6e9bb028cd1831fad63ebb4",
+      "oracle": "0xa221544dc168edfc2213eb6e6374892f9c8988f5",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 860000000000000000,
+      "totalSupplyAssets": 2155111187892723851615,
+      "totalSupplyShares": 2154573741182227854009098614,
+      "totalBorrowAssets": 2153111187891723851615,
+      "totalBorrowShares": 2150333702569361953025582867,
+      "lastUpdate": 1796051287,
+      "loanSymbol": "E20M",
+      "collateralSymbol": "E20M",
+      "loanDecimals": 18,
+      "collateralDecimals": 18,
+      "oraclePrice": "10000000000000000000000000000000000000000",
+      "borrowHuman": 2153.111187891724,
+      "supplyHuman": 2155.111187892724,
+      "utilizationPct": 99.9071973635404
+    },
+    {
+      "id": "0x1a31d1c8c05a98b94777663912e4166bf50f3fcdc9c3c3d29deb55634ac58239",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x39dbed3a2bd333467115de45665cc57f813c4571",
+      "oracle": "0x9ff810f075d8d1d9bd73516574c2634e0289528b",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 1813385775,
+      "totalSupplyShares": 1775223878931605,
+      "totalBorrowAssets": 1638335777,
+      "totalBorrowShares": 1600265989881135,
+      "lastUpdate": 1796224027,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "PONS",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "108062399859861000000000",
+      "borrowHuman": 1638.335777,
+      "supplyHuman": 1813.385775,
+      "utilizationPct": 90.34678663452073
+    },
+    {
+      "id": "0xaba3ac501ce4c6b80c08ed0dba19e1ac0de495f17af3ed692a38e92d176a6c9e",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x39dbed3a2bd333467115de45665cc57f813c4571",
+      "oracle": "0x935ceeb089c0e76d6820cea563baa55dc8d053d0",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 385000000000000000,
+      "totalSupplyAssets": 1666923159,
+      "totalSupplyShares": 1642193086508541,
+      "totalBorrowAssets": 1630119447,
+      "totalBorrowShares": 1604057507319114,
+      "lastUpdate": 1796260554,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "PONS",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "109436483442194253856976",
+      "borrowHuman": 1630.119447,
+      "supplyHuman": 1666.923159,
+      "utilizationPct": 97.79211706302775
+    },
+    {
+      "id": "0x4ce96d5a62f2bee146ab8b188d974cf54e3916284dd19dac21507386894f339a",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x5e81213613b6b86eab4c6c50d718d34359459786",
+      "oracle": "0x38a6ef0248c35eaca98abc5dbb5ccacb5c21fb21",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 770000000000000000,
+      "totalSupplyAssets": 1286316343,
+      "totalSupplyShares": 1283421902930161,
+      "totalBorrowAssets": 1118202888,
+      "totalBorrowShares": 1115456600695800,
+      "lastUpdate": 1796149592,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "TTWO",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "240780000000000000000000000",
+      "borrowHuman": 1118.202888,
+      "supplyHuman": 1286.316343,
+      "utilizationPct": 86.93062900779765
+    },
+    {
+      "id": "0x07967e33aa5ab1e0195a99e4f1b81d770e469c69160893b1c1c0577ccae7f0a7",
+      "loanToken": "0x66402e9d09522e86a817b1940b32db1551f3041c",
+      "collateralToken": "0x36a9571749b3b34b2ccd19943d20e56cd37f7b2d",
+      "oracle": "0xd03392400074352fe12b4dfb42a5372a35a3f592",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 1051234056312642475643,
+      "totalSupplyShares": 1051031424808086184121115456,
+      "totalBorrowAssets": 976114376610767762779,
+      "totalBorrowShares": 976114376610767762779000000,
+      "lastUpdate": 1792749382,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "CASHCAT",
+      "loanDecimals": 18,
+      "collateralDecimals": 18,
+      "oraclePrice": "54985000000000010000000000000000000",
+      "borrowHuman": 976.1143766107677,
+      "supplyHuman": 1051.2340563126425,
+      "utilizationPct": 92.85414325660567
+    },
+    {
+      "id": "0xba01f6625137b692c5dd86afb8e654b4016d7b64e36dfca4124e84bef98bc4d2",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3",
+      "oracle": "0xe8f50ad9c0d52dd90c324d63ae936681e6736b2d",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 720935507,
+      "totalSupplyShares": 718830398283475,
+      "totalBorrowAssets": 711019452,
+      "totalBorrowShares": 708731840135881,
+      "lastUpdate": 1796279569,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "GOOGL",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "291174596148736466180409422",
+      "borrowHuman": 711.019452,
+      "supplyHuman": 720.935507,
+      "utilizationPct": 98.62455727263826
+    },
+    {
+      "id": "0x08720f9c972a732b26f99dd6245b8835ee14b4b6dedd69923acfe11393a2f654",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x4db7374e966097be94c6680d49156d580f097bbf",
+      "oracle": "0xeeb1bf4b122a870a4af86a6e57c4da520531012a",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 385000000000000000,
+      "totalSupplyAssets": 969656235,
+      "totalSupplyShares": 969226146000000,
+      "totalBorrowAssets": 500226169,
+      "totalBorrowShares": 500000000000000,
+      "lastUpdate": 1795385584,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "TIBBIR",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "116052350447502517165871",
+      "borrowHuman": 500.226169,
+      "supplyHuman": 969.656235,
+      "utilizationPct": 51.58799076870784
+    },
+    {
+      "id": "0x95312f02c1dae8407b2c80468a5657a9bd19c45ac277f1a61aa52c11444c5314",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+      "oracle": "0x418da8be2d981f152fd9fc64ed42be2cdea52c5a",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 474053602,
+      "totalSupplyShares": 472236509283506,
+      "totalBorrowAssets": 432906648,
+      "totalBorrowShares": 437852913641131,
+      "lastUpdate": 1796280303,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "NVDA",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "152416676170000000000000000",
+      "borrowHuman": 432.906648,
+      "supplyHuman": 474.053602,
+      "utilizationPct": 91.32018956792992
+    },
+    {
+      "id": "0x7c1e38bf461da47df9805ae9b7e97a12ec023625a1f92d2a403b3b9a92260894",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x020bfc650a365f8bb26819deaabf3e21291018b4",
+      "oracle": "0xc62f83ddbdf103512f288ba0ba97756cb63244bc",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 465904666,
+      "totalSupplyShares": 455904747218400,
+      "totalBorrowAssets": 420886314,
+      "totalBorrowShares": 411009604353471,
+      "lastUpdate": 1796224027,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "CASHCAT",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "54985000000000010000000",
+      "borrowHuman": 420.886314,
+      "supplyHuman": 465.904666,
+      "utilizationPct": 90.33743267984356
+    },
+    {
+      "id": "0xaf0730fcf219a25e8543d9719bc7d0796bd65882e5c5d7a056e706556fccf332",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x36afec55dced1f3def6d4c8172a4fd354f679aa1",
+      "oracle": "0x36afec55dced1f3def6d4c8172a4fd354f679aa1",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 860000000000000000,
+      "totalSupplyAssets": 334171870,
+      "totalSupplyShares": 333925920251093,
+      "totalBorrowAssets": 298730514,
+      "totalBorrowShares": 298493048519403,
+      "lastUpdate": 1796255420,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "sc-Metric WETH/USDG",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "0",
+      "borrowHuman": 298.730514,
+      "supplyHuman": 334.17187,
+      "utilizationPct": 89.39427307271555
+    },
+    {
+      "id": "0x22e4598e5cc16cff0056e72d61c5f1f2f8bf5bbffc22da5277ab196939c8a59e",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0x322f0929c4625ed5bad873c95208d54e1c003b2d",
+      "oracle": "0xe343124476849d6f161e380d682b9603e97903d3",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 209136271,
+      "totalSupplyShares": 208794198901205,
+      "totalBorrowAssets": 150105636,
+      "totalBorrowShares": 149810443150280,
+      "lastUpdate": 1796279571,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "TSLA",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "424376245901983762401421190",
+      "borrowHuman": 150.105636,
+      "supplyHuman": 209.136271,
+      "utilizationPct": 71.77408073800837
+    },
+    {
+      "id": "0x947ae981cc823024ea00b602f6ea72d049cac05d66ef096198ceeb998651c175",
+      "loanToken": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "collateralToken": "0xaf3d76f1834a1d425780943c99ea8a608f8a93f9",
+      "oracle": "0xc03399c6b3179859f0104be26aee6f20f83589f3",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 625000000000000000,
+      "totalSupplyAssets": 121473502,
+      "totalSupplyShares": 120324035395606,
+      "totalBorrowAssets": 109375420,
+      "totalBorrowShares": 108215929280535,
+      "lastUpdate": 1796280303,
+      "loanSymbol": "USDG",
+      "collateralSymbol": "AAPL",
+      "loanDecimals": 6,
+      "collateralDecimals": 18,
+      "oraclePrice": "351087484820000000000000000",
+      "borrowHuman": 109.37542,
+      "supplyHuman": 121.473502,
+      "utilizationPct": 90.04055880433907
+    },
+    {
+      "id": "0x765426eb40a5c2e706dd80eb2f52876b5cd9bce738de28095ac12cafa32da78e",
+      "loanToken": "0x56910d4409f3a0c78c64dd8d0545ff0705389870",
+      "collateralToken": "0xea602781e4c724b2eccc19e83774eb360f02a274",
+      "oracle": "0x6ae7e61074dfe75275384f00662f78bb2b7e9d7e",
+      "irm": "0x2bd3d5965b26b51814ac95127b2b80dd6ccc0fa1",
+      "lltv": 385000000000000000,
+      "totalSupplyAssets": 83806095107116263432,
+      "totalSupplyShares": 83806095107116263432000000,
+      "totalBorrowAssets": 83057787550071807914,
+      "totalBorrowShares": 83057787550071807914000000,
+      "lastUpdate": 1791683697,
+      "loanSymbol": "Index",
+      "collateralSymbol": "cUSDG",
+      "loanDecimals": 18,
+      "collateralDecimals": 18,
+      "oraclePrice": "206512114227425760641410490205574514722",
+      "borrowHuman": 83.05778755007181,
+      "supplyHuman": 83.80609510711626,
+      "utilizationPct": 99.10709649926058
+    }
+  ],
+  "riskyPositions": [
+    {
+      "marketId": "0x0309c02dabf0be02682af1a2bde9a457f4df0f0b6bc889cde3f948e5315e4114",
+      "pair": "spUSDG/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x39f434f2beaba6df1f200350813c19f5d6d0bebc",
+      "borrowShares": "4121132984066085842",
+      "collateral": "4510877878632",
+      "debtHuman": 4183195.65,
+      "hf": 1.002507
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x2e3dc205e5687e02eb4bea4f657c9572a83490e5",
+      "borrowShares": "10249511191078913276",
+      "collateral": "11471379228703212486601992",
+      "debtHuman": 10441643.44,
+      "hf": 1.005236
+    },
+    {
+      "marketId": "0x919a9b6b94dae7c86620eaf7a08e597aae8a4c3a9e9c7671771fbaf62b6b61c7",
+      "pair": "syrupUSDG/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xbcdaeec4eaa1d1f93b037b0fa3150b4ed4a1885e",
+      "borrowShares": "15061593842960004",
+      "collateral": "16523110829",
+      "debtHuman": 15347.89,
+      "hf": 1.006149
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x8986f93988d415abfb7b9bb700ccd3580c2f5298",
+      "borrowShares": "26079357044803666294",
+      "collateral": "29250243373530761742842092",
+      "debtHuman": 26568227.73,
+      "hf": 1.007368
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x13487f054fc437ac92542ab61e76ec42c9bfd8cd",
+      "borrowShares": "160412379982313533",
+      "collateral": "180016412799193686653784",
+      "debtHuman": 163419.39,
+      "hf": 1.007928
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xfa11dc2c75dedea49efda97570b3c865a5d21c4e",
+      "borrowShares": "144013097205817164",
+      "collateral": "162265084104113436985761",
+      "debtHuman": 146712.7,
+      "hf": 1.011995
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xb4fb31e7b1471a8e52dd1e962a281a732ead59c1",
+      "borrowShares": "30921360186332366078",
+      "collateral": "34859118136598308402990026",
+      "debtHuman": 31500996.66,
+      "hf": 1.012542
+    },
+    {
+      "marketId": "0x919a9b6b94dae7c86620eaf7a08e597aae8a4c3a9e9c7671771fbaf62b6b61c7",
+      "pair": "syrupUSDG/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xfa11dc2c75dedea49efda97570b3c865a5d21c4e",
+      "borrowShares": "322193157427161368",
+      "collateral": "356593866367",
+      "debtHuman": 328317.48,
+      "hf": 1.015077
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x7bee8d37fba61a6251a08b957d502c56e2a50fab",
+      "borrowShares": "85551429114754582218",
+      "collateral": "96732856113207000000000000",
+      "debtHuman": 87155133.75,
+      "hf": 1.015552
+    },
+    {
+      "marketId": "0x919a9b6b94dae7c86620eaf7a08e597aae8a4c3a9e9c7671771fbaf62b6b61c7",
+      "pair": "syrupUSDG/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x10c847e25261908fe20a1e0864ce2c464fdf5a25",
+      "borrowShares": "6627864843715626044",
+      "collateral": "7340858625172",
+      "debtHuman": 6753848.9,
+      "hf": 1.015815
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x086eb9c2b14dd657ae77d07df9115a2f946ce327",
+      "borrowShares": "9501231645120767414",
+      "collateral": "10747230960301065903917701",
+      "debtHuman": 9679337.02,
+      "hf": 1.015949
+    },
+    {
+      "marketId": "0x919a9b6b94dae7c86620eaf7a08e597aae8a4c3a9e9c7671771fbaf62b6b61c7",
+      "pair": "syrupUSDG/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x086eb9c2b14dd657ae77d07df9115a2f946ce327",
+      "borrowShares": "16017503526568827314",
+      "collateral": "17764935966791",
+      "debtHuman": 16321968.1,
+      "hf": 1.017209
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x502d222e8e4daef69032f55f0c1a999effd78fb3",
+      "borrowShares": "19615618400956455897",
+      "collateral": "22249173721730039907089673",
+      "debtHuman": 19983323.05,
+      "hf": 1.018749
+    },
+    {
+      "marketId": "0x919a9b6b94dae7c86620eaf7a08e597aae8a4c3a9e9c7671771fbaf62b6b61c7",
+      "pair": "syrupUSDG/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xd6161eecc6b5d89115a408f19f27edad54766495",
+      "borrowShares": "19533258148798462435",
+      "collateral": "21700000000000",
+      "debtHuman": 19904551.04,
+      "hf": 1.018888
+    },
+    {
+      "marketId": "0x1efd13a2d1dc66a2466e7c25820537028e604791f00454d9c686fdfbf70f404d",
+      "pair": "mGLO/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x086eb9c2b14dd657ae77d07df9115a2f946ce327",
+      "borrowShares": "19032016498285909620",
+      "collateral": "22509016892492626982433525",
+      "debtHuman": 19322960.46,
+      "hf": 1.019151
+    },
+    {
+      "marketId": "0x93ed7865910b09f5a2e0dbfd4670c2d3bc1da9647f7c68e7975f37f497898cdb",
+      "pair": "mGLO/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x086eb9c2b14dd657ae77d07df9115a2f946ce327",
+      "borrowShares": "6249313311181929219",
+      "collateral": "7026205404182273107370370",
+      "debtHuman": 6288118.91,
+      "hf": 1.019187
+    },
+    {
+      "marketId": "0x919a9b6b94dae7c86620eaf7a08e597aae8a4c3a9e9c7671771fbaf62b6b61c7",
+      "pair": "syrupUSDG/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xdd647ce113505b34c62412d2a804ce1bfbcfc737",
+      "borrowShares": "1644732099360783732",
+      "collateral": "1828351491685",
+      "debtHuman": 1675995.56,
+      "hf": 1.019544
+    },
+    {
+      "marketId": "0x93ed7865910b09f5a2e0dbfd4670c2d3bc1da9647f7c68e7975f37f497898cdb",
+      "pair": "mGLO/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x10c847e25261908fe20a1e0864ce2c464fdf5a25",
+      "borrowShares": "2771673613768171509",
+      "collateral": "3118857340150752000000000",
+      "debtHuman": 2788884.54,
+      "hf": 1.020043
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xd6c757043e7d59088969b188923c62fa960afe9b",
+      "borrowShares": "12854758617535078788",
+      "collateral": "14619752647210192010561501",
+      "debtHuman": 13095727.54,
+      "hf": 1.021484
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x638e292d2d0d3e996829fdd97f3e68f134ac83c7",
+      "borrowShares": "5308917630731017614",
+      "collateral": "6047462518126144017897144",
+      "debtHuman": 5408435.97,
+      "hf": 1.023111
+    },
+    {
+      "marketId": "0x919a9b6b94dae7c86620eaf7a08e597aae8a4c3a9e9c7671771fbaf62b6b61c7",
+      "pair": "syrupUSDG/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x7d2c3027019950cbc83329eda246d9cf4fa0874e",
+      "borrowShares": "18907570683898335681",
+      "collateral": "21100000000000",
+      "debtHuman": 19266970.36,
+      "hf": 1.0235
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0xaf6193fd81b4c8435e6e81c45ee7cdc511fe5f3a",
+      "borrowShares": "30203521817554295",
+      "collateral": "80482038454209690310",
+      "debtHuman": 34501.63,
+      "hf": 1.024013
+    },
+    {
+      "marketId": "0x919a9b6b94dae7c86620eaf7a08e597aae8a4c3a9e9c7671771fbaf62b6b61c7",
+      "pair": "syrupUSDG/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x502d222e8e4daef69032f55f0c1a999effd78fb3",
+      "borrowShares": "1473430921519999029",
+      "collateral": "1645926074215",
+      "debtHuman": 1501438.25,
+      "hf": 1.024523
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xdd647ce113505b34c62412d2a804ce1bfbcfc737",
+      "borrowShares": "874840910426873905",
+      "collateral": "1001147330866515003525295",
+      "debtHuman": 891240.24,
+      "hf": 1.027837
+    },
+    {
+      "marketId": "0x93ed7865910b09f5a2e0dbfd4670c2d3bc1da9647f7c68e7975f37f497898cdb",
+      "pair": "mGLO/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xbaefe8ca9ae48503d07c499d44c92ea40f61ae6c",
+      "borrowShares": "1788998992172538799",
+      "collateral": "2029368235191068000000000",
+      "debtHuman": 1800107.92,
+      "hf": 1.028291
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x8933850c117baf7b6423fbb996b4efa23b67f64a",
+      "borrowShares": "3326213662819886221",
+      "collateral": "3825104389772109191470577",
+      "debtHuman": 3388565.21,
+      "hf": 1.032877
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xc20e318fe1830de929bb8ee57f6209a89f0ab00f",
+      "borrowShares": "70365639815206537",
+      "collateral": "80976895768000000000000",
+      "debtHuman": 71684.68,
+      "hf": 1.033608
+    },
+    {
+      "marketId": "0x93ed7865910b09f5a2e0dbfd4670c2d3bc1da9647f7c68e7975f37f497898cdb",
+      "pair": "mGLO/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x882c825405fbbe45dcc1ad52b639afbc4592edb7",
+      "borrowShares": "20428540843769179808",
+      "collateral": "23344550966273165813084111",
+      "debtHuman": 20555393.46,
+      "hf": 1.035889
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x95e153c9677a2241868d80cd01e43b0b7ab39568",
+      "borrowShares": "2153055474077349859",
+      "collateral": "2493180051522937750028248",
+      "debtHuman": 2193415.58,
+      "hf": 1.040049
+    },
+    {
+      "marketId": "0x93ed7865910b09f5a2e0dbfd4670c2d3bc1da9647f7c68e7975f37f497898cdb",
+      "pair": "mGLO/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xfaa7744b9ed973290a36ee815b5acc76856583a0",
+      "borrowShares": "2475639694698384080",
+      "collateral": "2866640000000000000000000",
+      "debtHuman": 2491012.37,
+      "hf": 1.049666
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x64ad0b57da8c2f95d874423dbbed88ab9db3cd44",
+      "borrowShares": "6521387427013225",
+      "collateral": "7639809674499175614917",
+      "debtHuman": 6643.63,
+      "hf": 1.052199
+    },
+    {
+      "marketId": "0x93ed7865910b09f5a2e0dbfd4670c2d3bc1da9647f7c68e7975f37f497898cdb",
+      "pair": "mGLO/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x913782d3f65c70f316deb22df254ea6f71fa615a",
+      "borrowShares": "3601301245857627424",
+      "collateral": "4180170634708460553767229",
+      "debtHuman": 3623663.81,
+      "hf": 1.052204
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xf1f8ec9f29e5a86b142d5c8450abc5f2167bd441",
+      "borrowShares": "186683648927586768",
+      "collateral": "218716000000000000000000",
+      "debtHuman": 190183.13,
+      "hf": 1.052276
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xaf9b98d2acde5f13eaeaeb0101273cdfa86dcc95",
+      "borrowShares": "23666367767398985453",
+      "collateral": "27747610262375216773997825",
+      "debtHuman": 24110005.75,
+      "hf": 1.053051
+    },
+    {
+      "marketId": "0x93ed7865910b09f5a2e0dbfd4670c2d3bc1da9647f7c68e7975f37f497898cdb",
+      "pair": "mGLO/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xd7583e3cf08bbcab66f1242195227bbf9f865fda",
+      "borrowShares": "4036393148526678334",
+      "collateral": "4692265646397903925233642",
+      "debtHuman": 4061457.45,
+      "hf": 1.053791
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0xe837770fc477522360cf620bc15ba34cb9e4a6d0",
+      "borrowShares": "10255444816763802292",
+      "collateral": "12049941764044573828096765",
+      "debtHuman": 10447688.3,
+      "hf": 1.055324
+    },
+    {
+      "marketId": "0x93ed7865910b09f5a2e0dbfd4670c2d3bc1da9647f7c68e7975f37f497898cdb",
+      "pair": "mGLO/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x6f876079022aab19427661a4e35c6c4ff59f92b6",
+      "borrowShares": "14344400270401798851",
+      "collateral": "16767137441820481375023953",
+      "debtHuman": 14433472.94,
+      "hf": 1.0596
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0x25ea0aeefea7eab97a163382c5b230e2e8df5e1e",
+      "borrowShares": "1799085173455512",
+      "collateral": "5000000000000000000",
+      "debtHuman": 2055.1,
+      "hf": 1.068028
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0x0aab6edac7cf869065506a485c721aca0100dead",
+      "borrowShares": "524715287545146",
+      "collateral": "1462703598159775348",
+      "debtHuman": 599.38,
+      "hf": 1.071265
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0xbafa9ea2b8788150bf09e5f783e33fcd4d8de4db",
+      "borrowShares": "3923895347716410",
+      "collateral": "10939015119585555098",
+      "debtHuman": 4482.28,
+      "hf": 1.071334
+    },
+    {
+      "marketId": "0x127353ba63e08f74d8e9ce8a1c2b41b5f89c7167135b1c09fbed34a71b4cb06b",
+      "pair": "WETH/USDG",
+      "lltvPct": 86.0,
+      "borrower": "0x0f8776440d4e0f4e28fff19c36bd3a9f4afa019e",
+      "borrowShares": "1862285534822532",
+      "collateral": "1470000000000000000",
+      "debtHuman": 1884.33,
+      "hf": 1.074919
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0xc3a9e696760bc77382bc5e91b44bf281e3f3e72b",
+      "borrowShares": "318669372813663",
+      "collateral": "900718240921847073",
+      "debtHuman": 364.02,
+      "hf": 1.086208
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0x55e1d60c15174e9e06d7e125169933feace1de46",
+      "borrowShares": "12794035621030863",
+      "collateral": "36216414149773224777",
+      "debtHuman": 14614.69,
+      "hf": 1.087833
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0x8ac02c579796b54dd5c0c2aeccbd300e52da5be7",
+      "borrowShares": "227650546164623",
+      "collateral": "647661115054314528",
+      "debtHuman": 260.05,
+      "hf": 1.09331
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0xed57b5a22e58e470e32e33efa6fe2cfd231e04cc",
+      "borrowShares": "7470563127688628",
+      "collateral": "21256330282334396936",
+      "debtHuman": 8533.66,
+      "hf": 1.09345
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0xcdd841f171958b44d00fee8277c842efe04d82a1",
+      "borrowShares": "3976580689944192",
+      "collateral": "11527448298593247195",
+      "debtHuman": 4542.47,
+      "hf": 1.114006
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0x5f05d6d53ebf97974252d17310eb4d89b338ed53",
+      "borrowShares": "647861410543754",
+      "collateral": "1886871884479069471",
+      "debtHuman": 740.06,
+      "hf": 1.119243
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0xeb963cd99f451bb3573124b668fde2d26076a137",
+      "borrowShares": "1361077836755003",
+      "collateral": "3964794454991777151",
+      "debtHuman": 1554.77,
+      "hf": 1.119443
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0xcb1bf32ea7b40162e0e4bf0ceda3cc392fa9b3a3",
+      "borrowShares": "704918754700100",
+      "collateral": "2053809838498878173",
+      "debtHuman": 805.23,
+      "hf": 1.119658
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0x9cf5dec27768855d478152128851ebde74f6a3ed",
+      "borrowShares": "5519954378535820",
+      "collateral": "16137020544795946597",
+      "debtHuman": 6305.47,
+      "hf": 1.123446
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x171e659aba00c78e0e08c2c5e9c6b58c81199f16",
+      "borrowShares": "8851179559470795",
+      "collateral": "11135573470503244389785",
+      "debtHuman": 9017.1,
+      "hf": 1.12997
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x12f033b9a0ef15e81f5062be76b0f7b20750d491",
+      "borrowShares": "11834647009463130",
+      "collateral": "14899792325412929617176",
+      "debtHuman": 12056.49,
+      "hf": 1.130786
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0x091e3b88f487982641d11868b798fbc83a78dbfa",
+      "borrowShares": "5019930013548337",
+      "collateral": "14799904544625219525",
+      "debtHuman": 5734.29,
+      "hf": 1.132988
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0x8f6d1906b474d55f776d2b083a0eac41f1d11f7d",
+      "borrowShares": "1519878225042904",
+      "collateral": "4490661820603042521",
+      "debtHuman": 1736.16,
+      "hf": 1.135444
+    },
+    {
+      "marketId": "0xc845da65a020ddca5f132efa8fea79676d8edfdea504226a4c01e7a9e34cddd6",
+      "pair": "USDe/USDG",
+      "lltvPct": 91.5,
+      "borrower": "0x04fb62160d0dcbeb0b52a0e644fc22d6cd2c58ab",
+      "borrowShares": "7711468265753129",
+      "collateral": "9803252942807497792916",
+      "debtHuman": 7856.02,
+      "hf": 1.141796
+    },
+    {
+      "marketId": "0xeb1739b2a69dd22a4285d366a06698a01018b37c24d2994fefe19cc72f313613",
+      "pair": "SPY/USDG",
+      "lltvPct": 77.0,
+      "borrower": "0xed0fc37b842e3819f7f0405d17a7ee2b55ad61cf",
+      "borrowShares": "428654811509078",
+      "collateral": "866457194737071311",
+      "debtHuman": 431.53,
+      "hf": 1.142482
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0x6fb737d1ebb73cda6cfa36fd16d9273065d1b084",
+      "borrowShares": "247985413754404",
+      "collateral": "746458384620814352",
+      "debtHuman": 283.27,
+      "hf": 1.156761
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0x74d09665900a5f29bac25befd30c73a5962d44e7",
+      "borrowShares": "19928352542056484",
+      "collateral": "59999911535911890209",
+      "debtHuman": 22764.25,
+      "hf": 1.157027
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0xd2962f558e539b80aabcb6cfbbf1750be2ad9337",
+      "borrowShares": "4427832509529917",
+      "collateral": "13426610726575528938",
+      "debtHuman": 5057.93,
+      "hf": 1.165304
+    },
+    {
+      "marketId": "0xaa586d26a6fe62d9c0f0948fede6e2130500ac7a655587447e2d4a37e6330589",
+      "pair": "wsNET/USDG",
+      "lltvPct": 62.5,
+      "borrower": "0xd55dabbdbb768c8c157b64fe205fdb5b8284bc5f",
+      "borrowShares": "18052846727387861",
+      "collateral": "54850253071265342855",
+      "debtHuman": 20621.85,
+      "hf": 1.167608
+    }
+  ],
+  "v4Pools": [
+    {
+      "name": "WETH / USDG",
+      "poolId": "0xa791e5169faf703c0b63fd9552c33ec1128a773a00f5dc33a640da62a022cd35",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 8388608,
+      "tickSpacing": 1,
+      "hooks": "0x987e330f00b79864a07fe81dfac344d0078abcc0",
+      "sqrtPriceX96": "3166569435887810984675157",
+      "tick": -202559,
+      "liquidity": "474579691311547321",
+      "vol24h": 47129499.72,
+      "tvl": 7117769.15,
+      "symbol0": "ETH",
+      "symbol1": "USDG",
+      "decimals0": 18,
+      "decimals1": 6
+    },
+    {
+      "name": "NVDA / USDG",
+      "poolId": "0xb0a201c9dd61c57a77a737dd640dd40d1e0b4ef6f19dab8ddb2ca25636de5f87",
+      "currency0": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "currency1": "0xbbb83a26c7498ebb5fde331942d8c58db67bb2de",
+      "fee": 1,
+      "tickSpacing": 1,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "7843164208299055574343222223370849301",
+      "tick": 368229,
+      "liquidity": "0",
+      "vol24h": 24945673.49,
+      "tvl": 0.0,
+      "symbol0": "USDG",
+      "symbol1": "NVDA",
+      "decimals0": 6,
+      "decimals1": 18
+    },
+    {
+      "name": "SI / WETH",
+      "poolId": "0xa71a292baae0f8b9d6e4f23ef9f03d37425777963b7ab7c377e125c383291c73",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xe0cd4e72769e7317891d1e49905878b7b14c67ac",
+      "fee": 0,
+      "tickSpacing": 60,
+      "hooks": "0xf4dde735986bdc795b491adc2d90942815cea145",
+      "sqrtPriceX96": "4295128740",
+      "tick": -887272,
+      "liquidity": "0",
+      "vol24h": 5535604.56,
+      "tvl": 0.0,
+      "symbol0": "ETH",
+      "symbol1": "SI",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "XMAS / WETH 0.3%",
+      "poolId": "0x70a298788ed4dbad9e7a3b7987599fbfec7d1db64f4b997a4cdb5511bef4873c",
+      "currency0": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+      "currency1": "0xa2dc54ba4e123d4ce256e7c5991f89db04d9e869",
+      "fee": 3000,
+      "tickSpacing": 60,
+      "hooks": "0x64295f7d7efb18a6ab525117d4d34aeaa984ca80",
+      "sqrtPriceX96": "1857195389645202724671108392537924",
+      "tick": 201254,
+      "liquidity": "1005514978423698583474573",
+      "vol24h": 4844990.41,
+      "tvl": 121368.48,
+      "symbol0": "WETH",
+      "symbol1": "XMAS",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "WETH / USDG",
+      "poolId": "0x2d4e535e1bc2e11112088c522ff26549e3c01aa774657b239cffe6710a141da6",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 8388608,
+      "tickSpacing": 10,
+      "hooks": "0xc15b155a3094934171a15625d1a80aba267b6080",
+      "sqrtPriceX96": "3167108775831556198448089",
+      "tick": -202556,
+      "liquidity": "441437560477278406",
+      "vol24h": 3323449.42,
+      "tvl": 2644980.86,
+      "symbol0": "ETH",
+      "symbol1": "USDG",
+      "decimals0": 18,
+      "decimals1": 6
+    },
+    {
+      "name": "WARREN / WETH",
+      "poolId": "0x9975e52d791e82e8e0e30da210dae18279a19df9d47953825b0be81edbc057a7",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x0ba7aecd561410ce393de0949788d2bc8f3c1468",
+      "fee": 0,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "33170521725823530563795243590649",
+      "tick": 120747,
+      "liquidity": "31627551493412811474352",
+      "vol24h": 3309015.95,
+      "tvl": 239969.84,
+      "symbol0": "ETH",
+      "symbol1": "WARREN",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "WETH / USDG",
+      "poolId": "0xbac3aa3b91584a53a579b3c999a56756e954e59247e497bad1d25a4334bde551",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 8388608,
+      "tickSpacing": 10,
+      "hooks": "0x06a889870c8f83640d6816319f72e2aa579b6080",
+      "sqrtPriceX96": "3167322236251083111044958",
+      "tick": -202555,
+      "liquidity": "243847918990418811",
+      "vol24h": 3154103.72,
+      "tvl": 4560031.43,
+      "symbol0": "ETH",
+      "symbol1": "USDG",
+      "decimals0": 18,
+      "decimals1": 6
+    },
+    {
+      "name": "VLADBOT / WETH",
+      "poolId": "0x92e8b297adb44ffd6736c61ece0b1d394ffd62bfd4c0ac9b0e1d9327af9f65c3",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xd49b453a30be8c0303907b020a7f291f910e49b5",
+      "fee": 1,
+      "tickSpacing": 1,
+      "hooks": "0x677a71e4ba51f63def0db644d70ba43d020d8840",
+      "sqrtPriceX96": "3382403021509847267079880767494817",
+      "tick": 213245,
+      "liquidity": "702773232790407214766698",
+      "vol24h": 2608854.11,
+      "tvl": 35523.95,
+      "symbol0": "ETH",
+      "symbol1": "VLADBOT",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "SPY / USDG 0.05%",
+      "poolId": "0xe5923c8a8be481ec89a2ca784a2bbfa4235de6d88f92260fd66b660c4babf907",
+      "currency0": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 500,
+      "tickSpacing": 5,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "2154788168815537374207558",
+      "tick": -210259,
+      "liquidity": "3229925227520668175",
+      "vol24h": 2142266.71,
+      "tvl": 786580.12,
+      "symbol0": "SPY",
+      "symbol1": "USDG",
+      "decimals0": 18,
+      "decimals1": 6
+    },
+    {
+      "name": "HI / WETH",
+      "poolId": "0x31c53743a279486c7db6efc00b68479ae0fef6c507f4b0a28cbbbc02b7c24a9f",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xee049979960d5e42b389b941ec45790ca7b6e1f7",
+      "fee": 0,
+      "tickSpacing": 60,
+      "hooks": "0x366abc8392c58a03b2ec18ce3dfbd98b1fa86145",
+      "sqrtPriceX96": "1692919574487149413909811871336144",
+      "tick": 199402,
+      "liquidity": "31222505727885691243938",
+      "vol24h": 1877666.85,
+      "tvl": 3049.76,
+      "symbol0": "ETH",
+      "symbol1": "HI",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "LEAN / WETH 0.3%",
+      "poolId": "0x97fa1254d93be39dfd389e6a48ae0a41743555b30fc11dfcc34b63717c8bfd92",
+      "currency0": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+      "currency1": "0xd1f26e50f631437e63fd8e4f823904bab3302c93",
+      "fee": 3000,
+      "tickSpacing": 60,
+      "hooks": "0x04717e1eecd39a64ac974d5496bcf2ef66674a80",
+      "sqrtPriceX96": "2242475071625886804058137731909657",
+      "tick": 205025,
+      "liquidity": "1005514978423698583474573",
+      "vol24h": 1718600.77,
+      "tvl": 96010.46,
+      "symbol0": "WETH",
+      "symbol1": "LEAN",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "Warren / WETH 0.3%",
+      "poolId": "0xed89cf5e7be58910900f843666b95640b1c4ed6e4d2cba924cf1ec0fe32152b6",
+      "currency0": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+      "currency1": "0xd9e3006dd2d9058580bda7e8d6e5a09bea80cf42",
+      "fee": 3000,
+      "tickSpacing": 60,
+      "hooks": "0xdff1048d9575071cd7ce758f1256c5238db44a80",
+      "sqrtPriceX96": "2130021623561426796768764574453763",
+      "tick": 203996,
+      "liquidity": "0",
+      "vol24h": 1713155.22,
+      "tvl": 0.0,
+      "symbol0": "WETH",
+      "symbol1": "Warren",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "CatBoy / WETH 0.3%",
+      "poolId": "0x7bb69502d521475092722e612f1e14937a395fc9acf3390ade1ce00da565867a",
+      "currency0": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+      "currency1": "0xaf391203e5e9d160e718aa52f9459046111b51a0",
+      "fee": 3000,
+      "tickSpacing": 60,
+      "hooks": "0x93b88c6ab612f607221eeec4331672705507ca80",
+      "sqrtPriceX96": "2290643965021687947283205716494820",
+      "tick": 205450,
+      "liquidity": "0",
+      "vol24h": 1641771.08,
+      "tvl": 0.0,
+      "symbol0": "WETH",
+      "symbol1": "CatBoy",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "SPY / NVDA 0.025%",
+      "poolId": "0xda14bf8a87711e1f30dbe620f2df3fdf371f7503f1a72202d15631f657651ec0",
+      "currency0": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+      "currency1": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+      "fee": 250,
+      "tickSpacing": 3,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "174521200932457133384427171416",
+      "tick": 15795,
+      "liquidity": "8079704758434434296171",
+      "vol24h": 1343191.94,
+      "tvl": 728237.66,
+      "symbol0": "SPY",
+      "symbol1": "NVDA",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "GOOGL / SPY 0.025%",
+      "poolId": "0x6d0f67069596c7ef9d1ce6981c1b6dbcd9a91b0c5393aebe9dd07c35e412df30",
+      "currency0": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+      "currency1": "0x2e0847e8910a9732eb3fb1bb4b70a580adad4fe3",
+      "fee": 250,
+      "tickSpacing": 3,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "126187975120514885137398199286",
+      "tick": 9309,
+      "liquidity": "26351611418572458655297",
+      "vol24h": 1076110.69,
+      "tvl": 648882.6,
+      "symbol0": "SPY",
+      "symbol1": "GOOGL",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "MONTRA / WETH 1%",
+      "poolId": "0xc8c13e917c927905595a63aee3b9652c489cc704ecedd52f59893d1e153725a1",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xbd448f54f30d7ffa966f246ded4dbf730d7ce28f",
+      "fee": 10000,
+      "tickSpacing": 200,
+      "hooks": "0x1d23eefbd24ba8cb0d72d7a55bb916cb12778080",
+      "sqrtPriceX96": "120363237304891373129855591942633",
+      "tick": 146526,
+      "liquidity": "25948988419589693130701",
+      "vol24h": 998995.07,
+      "tvl": 54168.85,
+      "symbol0": "ETH",
+      "symbol1": "MONTRA",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "LEAN / WETH",
+      "poolId": "0x5ea401b28559794658c12b6fddf9a12109a883ce0b50b4e6a5dcccacb7afa853",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x0731353680ecc788275931f154f1bf6d52639dab",
+      "fee": 0,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "2504959493122396693817587191592314",
+      "tick": 207239,
+      "liquidity": "31627551493412811474352",
+      "vol24h": 899233.02,
+      "tvl": 0.0,
+      "symbol0": "ETH",
+      "symbol1": "LEAN",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "WARREN / WETH 1%",
+      "poolId": "0xf460dc08b2b2c7ded73ecf3830d4bfb36b1160faa9bfcdda9bdaba91ea8d9bd6",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x2cd8101b7d57f5b2beb79bc499945a80a25ecbae",
+      "fee": 10000,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "100678850727613133471275632091427",
+      "tick": 142954,
+      "liquidity": "5031381200273071584619",
+      "vol24h": 839126.06,
+      "tvl": 11378.33,
+      "symbol0": "ETH",
+      "symbol1": "WARREN",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "Jellykit / WETH 1%",
+      "poolId": "0x73a91a54998be5e95f9eaea0093023e64bceeddf28fd4faa66a08fe01b949bb8",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x1188a35f1b002330f1a7319cc07db377ae03b124",
+      "fee": 10000,
+      "tickSpacing": 200,
+      "hooks": "0x19e186f5edee5dafb07b6d912d85f00e0a29c080",
+      "sqrtPriceX96": "155666795293256491420643685788675",
+      "tick": 151670,
+      "liquidity": "0",
+      "vol24h": 813997.97,
+      "tvl": 0.0,
+      "symbol0": "ETH",
+      "symbol1": "Jellykit",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "ANT / USDG 0.25%",
+      "poolId": "0x2f7a8107d478db53f870fbd973b95cf7ad6baeb7ed5d9bf3a04927e1700d7988",
+      "currency0": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "currency1": "0xbbb6c29bcc3a1028a2b54310df73f4f7a3bcb373",
+      "fee": 2500,
+      "tickSpacing": 25,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "7354913130338610218560467357182410",
+      "tick": 228782,
+      "liquidity": "170778029803052318",
+      "vol24h": 790173.82,
+      "tvl": 436395.26,
+      "symbol0": "USDG",
+      "symbol1": "ANT",
+      "decimals0": 6,
+      "decimals1": 18
+    },
+    {
+      "name": "BUFFETT / WETH",
+      "poolId": "0x8c7d05ed9d01fc9f0c017f5bf82f437537470ca92e3adfbf3fd5df4004da0662",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x1d441633804d4005bd6e7635057e29981502951d",
+      "fee": 1,
+      "tickSpacing": 1,
+      "hooks": "0xe4a9351ebf693b9c3906970589e1f80539dc8840",
+      "sqrtPriceX96": "2416545095067783079319095074066138",
+      "tick": 206520,
+      "liquidity": "702773232790407214766698",
+      "vol24h": 745639.79,
+      "tvl": 47291.75,
+      "symbol0": "ETH",
+      "symbol1": "BUFFETT",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "WETH / USDG 0.05%",
+      "poolId": "0x387bf619da4d3fb62bb276482693dba1b9b3520f573cabdfe033384a24125982",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 500,
+      "tickSpacing": 10,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "3165673015875123134146793",
+      "tick": -202565,
+      "liquidity": "39543392980410743",
+      "vol24h": 728509.77,
+      "tvl": 451748.52,
+      "symbol0": "ETH",
+      "symbol1": "USDG",
+      "decimals0": 18,
+      "decimals1": 6
+    },
+    {
+      "name": "EPEP / WETH",
+      "poolId": "0x8e29a27b4ebf6f0a9ae44f7b6adb61e9a25695d4f1a4386fc05aa9ae3737dadf",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x98ebcefd41425f006a3f52bbf2ffc6920a9092ef",
+      "fee": 0,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "2504907412895741237556074444019231",
+      "tick": 207238,
+      "liquidity": "31627551493412811474352",
+      "vol24h": 690893.65,
+      "tvl": 1583.36,
+      "symbol0": "ETH",
+      "symbol1": "EPEP",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "SPY / MU 0.05%",
+      "poolId": "0xcc2a903a8744a65258bb07fbeea553a25410f731c9fef306321d0c176a09542c",
+      "currency0": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+      "currency1": "0xff080c8ce2e5feadaca0da81314ae59d232d4afd",
+      "fee": 500,
+      "tickSpacing": 5,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "79394662100282338879659338856",
+      "tick": 41,
+      "liquidity": "1666827288206696884395",
+      "vol24h": 610231.17,
+      "tvl": 274707.71,
+      "symbol0": "SPY",
+      "symbol1": "MU",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "NVDA / WETH",
+      "poolId": "0x7add1b8d1e083abd6bf81ea0dc516f4fa5735db3ca58493c2587b12729c133d2",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xc6756d2b453e7e0bc902667340f431dc5513063f",
+      "fee": 0,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "2504742167343577181319530541738807",
+      "tick": 207237,
+      "liquidity": "31627551493412811474352",
+      "vol24h": 587563.46,
+      "tvl": 1583.52,
+      "symbol0": "ETH",
+      "symbol1": "NVDA",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "SPY / USDG 0.01%",
+      "poolId": "0xe1ae6a4c6ccc9f037389a8d50a4f577bde1a9fe01d85d88ecbbd39955ce53288",
+      "currency0": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 100,
+      "tickSpacing": 1,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "2154835615338199201592712",
+      "tick": -210258,
+      "liquidity": "109825409826644442",
+      "vol24h": 545752.9,
+      "tvl": 180697.7,
+      "symbol0": "SPY",
+      "symbol1": "USDG",
+      "decimals0": 18,
+      "decimals1": 6
+    },
+    {
+      "name": "Warren Currency / WETH",
+      "poolId": "0x96d731074c30798c8e357419467fce968b0e9adf50a6b555166d358a0ed2fb30",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x71436372562517cd8de7e4b2a40b1f6b98eb037f",
+      "fee": 0,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "2503195885852963812707656859959258",
+      "tick": 207225,
+      "liquidity": "31627551493412811474352",
+      "vol24h": 530587.76,
+      "tvl": 1585.74,
+      "symbol0": "ETH",
+      "symbol1": "Warren Currency",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "PONS / USDG 0.3%",
+      "poolId": "0x4be9657ec9002e528f4f17a5c43edc525a07f888f7b180c2afbf75e096c4f38a",
+      "currency0": "0x39dbed3a2bd333467115de45665cc57f813c4571",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 3000,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "26136500231422480000000",
+      "tick": -298506,
+      "liquidity": "1154710163347623407",
+      "vol24h": 519204.32,
+      "tvl": 276410.31,
+      "symbol0": "PONS",
+      "symbol1": "USDG",
+      "decimals0": 18,
+      "decimals1": 6
+    },
+    {
+      "name": "GROKTIMUS / WETH",
+      "poolId": "0xca24ca268d7617ed0b6e33bddcd5164098f7ffb7dd9d217317d54de4801c23e0",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x1539ade90e939f521206470477536f90cd3f9b01",
+      "fee": 0,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "2504222385033005705133355060375528",
+      "tick": 207233,
+      "liquidity": "31627551493412811474352",
+      "vol24h": 514095.73,
+      "tvl": 1653.42,
+      "symbol0": "ETH",
+      "symbol1": "GROKTIMUS",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "GROKIA / WETH",
+      "poolId": "0x38f5e57dd268f02eae7acbb48416a173160500db61d12405a5c6c3670fe5e086",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xdfb08aec17e12ea8259804d897d769674598ade8",
+      "fee": 0,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "2503353554462351236529642792485822",
+      "tick": 207226,
+      "liquidity": "31627551493412811474352",
+      "vol24h": 496041.07,
+      "tvl": 1605.92,
+      "symbol0": "ETH",
+      "symbol1": "GROKIA",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "INTC / SPY 0.05%",
+      "poolId": "0x7fb585f108d921de3b197cf7e26b5aebc96b035fec13f972b868e008ea062394",
+      "currency0": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+      "currency1": "0xc72b96e0e48ecd4dc75e1e45396e26300bc39681",
+      "fee": 500,
+      "tickSpacing": 5,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "274682605419092544144316170891",
+      "tick": 24866,
+      "liquidity": "5675979687543911426371",
+      "vol24h": 495893.64,
+      "tvl": 256664.29,
+      "symbol0": "SPY",
+      "symbol1": "INTC",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "PQC / WETH",
+      "poolId": "0x724425e76ccbca02f40b46d28c3165a49a6cc08b06818e415a90c70728bdabd5",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x237cd6f333c2243c1410b89577143f2f3e855848",
+      "fee": 0,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "345075300018154340120449010793828",
+      "tick": 167592,
+      "liquidity": "31627551493412811474352",
+      "vol24h": 404874.0,
+      "tvl": 21363.42,
+      "symbol0": "ETH",
+      "symbol1": "PQC",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "WETH / USDG 0.01%",
+      "poolId": "0x24107d152f14a76d292123265ae3f3c71f863fc2f4ef7ba49d64e78d28ea379e",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 100,
+      "tickSpacing": 1,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "3166205924519637258061797",
+      "tick": -202562,
+      "liquidity": "799127521912409",
+      "vol24h": 364125.28,
+      "tvl": 34809.67,
+      "symbol0": "ETH",
+      "symbol1": "USDG",
+      "decimals0": 18,
+      "decimals1": 6
+    },
+    {
+      "name": "BUFFETT / WETH 0.01%",
+      "poolId": "0x84403b97a9964dc611efd8a51fc2a2c3933fe51642b2d2a00b32857ed4b7977e",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x010f74aaee66b91a1cdcd0c88beba3daebc09a94",
+      "fee": 100,
+      "tickSpacing": 1,
+      "hooks": "0x24abc7af48a04d2e6b63bc400801578a84998080",
+      "sqrtPriceX96": "267621038154135440052921320880429",
+      "tick": 162508,
+      "liquidity": "0",
+      "vol24h": 360816.93,
+      "tvl": 0.0,
+      "symbol0": "ETH",
+      "symbol1": "BUFFETT",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "XFLOP / WETH",
+      "poolId": "0x3b86057cdbae178116a826b173ed17fdf0ba128208eb3550446e47b205722740",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x3067a2250e72165e731b6eaf797d7c9d90210143",
+      "fee": 0,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "2504656200425851599649861519849739",
+      "tick": 207236,
+      "liquidity": "31627551493412811474352",
+      "vol24h": 348790.91,
+      "tvl": 1583.84,
+      "symbol0": "ETH",
+      "symbol1": "XFLOP",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "BFT's Legacy / WETH",
+      "poolId": "0xe6e3cc61f2efb0cdda7454bd7e321595e24b455f569e0139a5f358c536e9007c",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xd1f0410e0b1634f31e496fc08a256884662147d9",
+      "fee": 0,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "2504893505197284659643508836342784",
+      "tick": 207238,
+      "liquidity": "31627551493412811474352",
+      "vol24h": 332145.45,
+      "tvl": 1584.15,
+      "symbol0": "ETH",
+      "symbol1": "BFT's Legacy",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "GLDSTN / USDG",
+      "poolId": "0x7ffd58d9ab075007d3ff9a2fa31ed8993aa918680154d87eeed1861d1683b34e",
+      "currency0": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "currency1": "0xfce34d21a92069100e3226638140706cf03a266e",
+      "fee": 8388608,
+      "tickSpacing": 60,
+      "hooks": "0xf40e58b64b0982571ab67976e731d71bacca90c0",
+      "sqrtPriceX96": "991773821694179699813239876454404525",
+      "tick": 326869,
+      "liquidity": "11968552278253078274",
+      "vol24h": 308360.88,
+      "tvl": 649484.09,
+      "symbol0": "USDG",
+      "symbol1": "GLDSTN",
+      "decimals0": 6,
+      "decimals1": 18
+    },
+    {
+      "name": "AMD / SPY 0.05%",
+      "poolId": "0xe6e17efdbdd916526293cf1b509171be4ffb04f47c4a5fe1a7367acdaa6ffd82",
+      "currency0": "0x117cc2133c37b721f49de2a7a74833232b3b4c0c",
+      "currency1": "0x86923f96303d656e4aa86d9d42d1e57ad2023fdc",
+      "fee": 500,
+      "tickSpacing": 5,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "99690494976701297581124254266",
+      "tick": 4595,
+      "liquidity": "1258707552868387450899",
+      "vol24h": 231124.88,
+      "tvl": 218337.86,
+      "symbol0": "SPY",
+      "symbol1": "AMD",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "TEXEL / WETH",
+      "poolId": "0x7a10e2de1558a15af11c90e4ae9af2028d2cea540d3a02a9d03399814f6d92de",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x9b43bad6cfae83fdc515fc6ec0de191810b613b5",
+      "fee": 0,
+      "tickSpacing": 60,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "2504643792716841022494359771666584",
+      "tick": 207236,
+      "liquidity": "31627551493412811474352",
+      "vol24h": 209357.14,
+      "tvl": 1584.31,
+      "symbol0": "ETH",
+      "symbol1": "TEXEL",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "CASHCAT / USDG 0.269%",
+      "poolId": "0xa92a3df27a00a276183ff7265fd8affa11df1fe8bb23ddfaf13f6c879a3f818b",
+      "currency0": "0x020bfc650a365f8bb26819deaabf3e21291018b4",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 2690,
+      "tickSpacing": 54,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "18767064114585806366618",
+      "tick": -305131,
+      "liquidity": "401930167514411165",
+      "vol24h": 193600.41,
+      "tvl": 112818.31,
+      "symbol0": "CASHCAT",
+      "symbol1": "USDG",
+      "decimals0": 18,
+      "decimals1": 6
+    },
+    {
+      "name": "USDG / WETH 0.02%",
+      "poolId": "0x84bd4e2d8be11aeb0afc1195b38f587b61e90068548f1063fdbe448fb8cad0b6",
+      "currency0": "0x0bd7d308f8e1639fab988df18a8011f41eacad73",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 200,
+      "tickSpacing": 4,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "3166054833273560564236288",
+      "tick": -202563,
+      "liquidity": "5053399931361472",
+      "vol24h": 186752.66,
+      "tvl": 52517.52,
+      "symbol0": "WETH",
+      "symbol1": "USDG",
+      "decimals0": 18,
+      "decimals1": 6
+    },
+    {
+      "name": "WETH / USDG 0.046%",
+      "poolId": "0x54f7883914619af9105355bf83ed678bcf9f63560218ac61c9963b9503d0ba32",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 460,
+      "tickSpacing": 9,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "3165838297084542289072329",
+      "tick": -202564,
+      "liquidity": "5308895498753726",
+      "vol24h": 152403.42,
+      "tvl": 183580.78,
+      "symbol0": "ETH",
+      "symbol1": "USDG",
+      "decimals0": 18,
+      "decimals1": 6
+    },
+    {
+      "name": "NVDA / WETH 0.05%",
+      "poolId": "0x71f9660f9535e3e81d720696a58ea80274da8b2c6eb7c3acb22611d977439a5c",
+      "currency0": "0x0000000000000000000000000000000000000000",
+      "currency1": "0xd0601ce157db5bdc3162bbac2a2c8af5320d9eec",
+      "fee": 500,
+      "tickSpacing": 10,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "256329165506075336418212708352",
+      "tick": 23483,
+      "liquidity": "657017907218310492710",
+      "vol24h": 151933.72,
+      "tvl": 69505.04,
+      "symbol0": "ETH",
+      "symbol1": "NVDA",
+      "decimals0": 18,
+      "decimals1": 18
+    },
+    {
+      "name": "CASHCAT / USDG",
+      "poolId": "0x31608601d541e868706aa557558a4d4f99c57e6dd13bd3362edcf05d00a16212",
+      "currency0": "0x020bfc650a365f8bb26819deaabf3e21291018b4",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 8388608,
+      "tickSpacing": 60,
+      "hooks": "0x08e52564bad99e05a694b4809f397edca417a080",
+      "sqrtPriceX96": "18763172534372704699955",
+      "tick": -305135,
+      "liquidity": "188787559437953674",
+      "vol24h": 130303.5,
+      "tvl": 45888.82,
+      "symbol0": "CASHCAT",
+      "symbol1": "USDG",
+      "decimals0": 18,
+      "decimals1": 6
+    },
+    {
+      "name": "O / USDG 0.01%",
+      "poolId": "0x336ff94eba8a6ddc6b022e90fbe04cab9376fd68bab5b120810076a8555334c2",
+      "currency0": "0x500a02a20b0b0a3f3efccfc0559543f5743bd1c4",
+      "currency1": "0x5fc5360d0400a0fd4f2af552add042d716f1d168",
+      "fee": 100,
+      "tickSpacing": 1,
+      "hooks": "0x0000000000000000000000000000000000000000",
+      "sqrtPriceX96": "58508878875545581531072",
+      "tick": -282388,
+      "liquidity": "14548167305947666",
+      "vol24h": 32670.69,
+      "tvl": 21546.07,
+      "symbol0": "O",
+      "symbol1": "USDG",
+      "decimals0": 18,
+      "decimals1": 6
+    }
+  ],
+  "v3Pools": [
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "USDG / WETH 0.01%",
+      "address": "0x52e65b17fb6e5ba00ed806f37afcd2daa50271ca",
+      "vol24h": 122913847.2,
+      "tvl": 10109266.49
+    },
+    {
+      "dex": "aero-slipstream-robinhood",
+      "name": "WETH / USDG 0.093%",
+      "address": "0x7615926023bb149f36095645c2a81dc367d39750",
+      "vol24h": 53587010.0,
+      "tvl": 1038847.23
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "ANT / USDG 0.05%",
+      "address": "0x75ae79fd767a7cc410ab4eed13f8d3498e878d6a",
+      "vol24h": 12344385.31,
+      "tvl": 822141.48
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "NVDA / USDG 0.05%",
+      "address": "0xd4eb21209c4d6093f80b5b84f5c45cc093ea14a3",
+      "vol24h": 4549582.98,
+      "tvl": 1951636.74
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "CASHCAT / WETH 0.3%",
+      "address": "0xd42a491087a15e5afd51feb3606066cc152d2b09",
+      "vol24h": 4681958.93,
+      "tvl": 866416.58
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "USDG / WETH 0.05%",
+      "address": "0x69bfaf19c9f377bb306a89aed9f6b07e2c1a8d9a",
+      "vol24h": 2463793.31,
+      "tvl": 1039397.69
+    },
+    {
+      "dex": "ramses-v3-robinhood",
+      "name": "WETH / USDG 0.01%",
+      "address": "0xfae65eaa11943f45e83d5b45dc7a7c801c51bfb0",
+      "vol24h": 2489344.09,
+      "tvl": 441082.05
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "NVDA / WETH 0.05%",
+      "address": "0x62ab521f71431f78ac374cdbadc6cda3c8916b6c",
+      "vol24h": 5159291.77,
+      "tvl": 1479364.69
+    },
+    {
+      "dex": "aero-slipstream-robinhood",
+      "name": "NVDA / WETH 0.017%",
+      "address": "0xee141c6878256984d5b8f88c4b70aa3d29226d50",
+      "vol24h": 3495109.42,
+      "tvl": 153054.45
+    },
+    {
+      "dex": "ramses-v3-robinhood",
+      "name": "PONS / USDG 0.3%",
+      "address": "0xf2a0be59ab76b96f957bd5e5b967f2b75e8db269",
+      "vol24h": 3639179.73,
+      "tvl": 514161.99
+    },
+    {
+      "dex": "aero-slipstream-robinhood",
+      "name": "NVDA / USDG 0.024%",
+      "address": "0xa1513da56f71b83d98124d645828a14a191b8010",
+      "vol24h": 3162440.77,
+      "tvl": 430033.48
+    },
+    {
+      "dex": "aero-slipstream-robinhood",
+      "name": "PONS / USDG 0.288%",
+      "address": "0xd75790f3a3f639fedb7406df6dabb5bb8605949b",
+      "vol24h": 3114898.0,
+      "tvl": 199756.33
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "SPCX / USDG 0.05%",
+      "address": "0xc61284332117c3fb23a2a56cceffd07f7af60029",
+      "vol24h": 1880034.78,
+      "tvl": 1181129.32
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "SPCX / WETH 0.05%",
+      "address": "0xc3c9f0171490ef0f4536fe493f3b0ebb5ee0cb5e",
+      "vol24h": 824932.59,
+      "tvl": 566598.22
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "SPY / WETH 0.05%",
+      "address": "0xddcbba3666f578e3f09516f21ff85bfee859ab5e",
+      "vol24h": 1106244.74,
+      "tvl": 420051.7
+    },
+    {
+      "dex": "aero-slipstream-robinhood",
+      "name": "ANT / USDG 0.056%",
+      "address": "0xdaee24161d102cc00a40ef67c2d932c50d1e99f6",
+      "vol24h": 247467.8,
+      "tvl": 12995.96
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "BUFFETT / WETH 0.01%",
+      "address": "0x670ca7ce2c14833d2d123451a5147c8ac3dd3d42",
+      "vol24h": 1144349.09,
+      "tvl": 1.27
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "PONS / WETH 0.3%",
+      "address": "0xed50bdeea8adc232f159486192a4157281d722ff",
+      "vol24h": 1060334.32,
+      "tvl": 625345.27
+    },
+    {
+      "dex": "aero-slipstream-robinhood",
+      "name": "SPCX / USDG 0.027%",
+      "address": "0x79ac9e4f5382b2157ad06ce57392ad3677a09c83",
+      "vol24h": 3824283.1,
+      "tvl": 392378.03
+    },
+    {
+      "dex": "aero-slipstream-robinhood",
+      "name": "SPY / WETH 0.145%",
+      "address": "0x05afb8e895e77ce70f79056137ea606b05bf5abd",
+      "vol24h": 870986.64,
+      "tvl": 58356.86
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "VIRTUAL / WETH 0.05%",
+      "address": "0x9cc8c4f6118419a27f113723f1dea646685be55f",
+      "vol24h": 767853.3,
+      "tvl": 176729.08
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "AAPL / WETH 0.05%",
+      "address": "0x8bb3514e2204e1cdf3ac149efee7ff04d91b719f",
+      "vol24h": 464370.94,
+      "tvl": 135391.46
+    },
+    {
+      "dex": "ramses-v3-robinhood",
+      "name": "PONS / WETH 1%",
+      "address": "0x51b6ca77deae9f17c1d89edfb301ae50053c57a5",
+      "vol24h": 314281.73,
+      "tvl": 158564.61
+    },
+    {
+      "dex": "ramses-v3-robinhood",
+      "name": "ANT / USDG 0.025%",
+      "address": "0xfdcb1fa898f6b0c79f38f54e44426f26bd4367ab",
+      "vol24h": 236607.18,
+      "tvl": 16570.77
+    },
+    {
+      "dex": "ramses-v3-robinhood",
+      "name": "SPY / WETH 0.01%",
+      "address": "0x3e1afde90341f843c941ff4077d915bde3008c7e",
+      "vol24h": 246416.98,
+      "tvl": 23673.08
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "gld / WETH 0.05%",
+      "address": "0x26250ba84465454bc731f710e46f1f32b167d66b",
+      "vol24h": 388017.49,
+      "tvl": 90507.78
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "forma / WETH 0.01%",
+      "address": "0x7cfbc65bd1070b0937ecf940354b40addba51983",
+      "vol24h": 1143755.02,
+      "tvl": 49632.27
+    },
+    {
+      "dex": "aero-slipstream-robinhood",
+      "name": "CASHCAT / WETH 0.414%",
+      "address": "0x644032146cf140963b530eb76a0fd8fd463be041",
+      "vol24h": 956000.91,
+      "tvl": 39584.16
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "Scat / WETH 0.01%",
+      "address": "0xf49e84c87fa6dc5f2e1d8f1e1900abfb50655f42",
+      "vol24h": 741303.9,
+      "tvl": 3.17
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "cbBTC / USDG 0.05%",
+      "address": "0x9664d869540e9d0a76f12c6623946c6d5d201e09",
+      "vol24h": 327403.91,
+      "tvl": 87450.03
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "CASHCAT / WETH 1%",
+      "address": "0xa70fc67c9f69da90b63a0e4c05d229954574e313",
+      "vol24h": 768886.04,
+      "tvl": 927587.44
+    },
+    {
+      "dex": "uniswap-v3-robinhood",
+      "name": "TTEQ / USDG 0.05%",
+      "address": "0x59848647aff854d7ea97a9ff955653da178e8677",
+      "vol24h": 1153645.12,
+      "tvl": 237780.04
+    }
+  ],
+  "stockTokenCount": 205,
+  "stockTokens": [
+    {
+      "symbol": "CRM",
+      "address": "0xd95B44124e475743a7589e68F3D74008A5536D44",
+      "currentMultiplier": "1.001148322800714293",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "P",
+      "address": "0x1Cdad396DB64BDa184d5182A97Dd9B3C62100b7D",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CIEN",
+      "address": "0x44f6D488021f8233B9416294d1FE9b1fEe28382d",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "ON",
+      "address": "0xbBD09F72b025360FeE5C928053Dca6248d35be54",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "APLD",
+      "address": "0xb8DBf92F9741c9ac1c32115E78581f23509916FD",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AEHR",
+      "address": "0x5F604fBA1162193A4388A5DFa56F556f3E133cC2",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "TEAM",
+      "address": "0x5B97476b922F3305131B8f0B9D333172E87f4aaE",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "QBTS",
+      "address": "0xC583c60aeF9Dc401Da72cEC1B404743a93cea1Cc",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SATS",
+      "address": "0x95052ddcd5DC25641657424A8Cf04834997E1730",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "FIX",
+      "address": "0x93Dbb1d2Dc5D63F4abACFF30485273f538Df68Ac",
+      "currentMultiplier": "1.000601989076793485",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "MTSI",
+      "address": "0xC93f4d80e268AB922e871bd169156C3CC41894e6",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SMCI",
+      "address": "0xc01aA1fECeC0605b13bc84874ff7256C0f5F562a",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "V",
+      "address": "0x9BFF87700337babF5099e99F322F888DafB1d551",
+      "currentMultiplier": "1.001280316388505401",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "DELL",
+      "address": "0x941AE714EC6D8130c7B75d67160Ca08f1e7d11Dd",
+      "currentMultiplier": "1.001019944360538286",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "MXL",
+      "address": "0x48961813349333209994750ffA89b3c5C22eC969",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "RUN",
+      "address": "0x756Bc80af765C82da966a788858d65aDF14f3793",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "WDAY",
+      "address": "0x82DA4646242e1D962e96e932269Dc644c94a9CaA",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SPCX",
+      "address": "0x4a0E65A3EcceC6dBe60AE065F2e7bb85Fae35eEa",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "GLXY",
+      "address": "0x2D427692E928fa156ec22acfaBaFA0447C5805B7",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CRWD",
+      "address": "0xea72Ecca2d0f6bFA1394DBBCff85b52CD4233931",
+      "currentMultiplier": "4.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AVGO",
+      "address": "0x156E175DD063a8cE274C50654eF40e0032b3fbcF",
+      "currentMultiplier": "1.001257318662278132",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SPY",
+      "address": "0x117cc2133c37B721F49dE2A7a74833232B3B4C0C",
+      "currentMultiplier": "1.001717991187472003",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CCL",
+      "address": "0x9651342CeA770aE9a2969Ba2A52611523146aef9",
+      "currentMultiplier": "1.025055519837832948",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "GLD",
+      "address": "0xC9a981FEE1F9DEc688bb123ccDeCc63D0deBFC4e",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SNOW",
+      "address": "0xBa0CAB75495255d0cB58E22B648bFED4ECD1F47E",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "FICO",
+      "address": "0xa48F22A46C0F1C46CA7D111CB6c137c271987180",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "PR",
+      "address": "0x4189F0c66EBBB0bfeF1C31f763131361EF32f77C",
+      "currentMultiplier": "1.004477942292229526",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "QQQ",
+      "address": "0xD5f3879160bc7c32ebb4dC785F8a4F505888de68",
+      "currentMultiplier": "1.000700791241405425",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "WYFI",
+      "address": "0x9e7ABD3C9139D14E4c86DcE0e455AAB7A0C2FB3E",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "JPM",
+      "address": "0x07c44dA0848960bFf894F17584dB8B2F60B2409E",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "NNE",
+      "address": "0xBEF75684C43c4ea7BD18Dd532a2244674Ee8b926",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "GE",
+      "address": "0x63b814DDBd6BF339f25Fed8c36158a008D5B373e",
+      "currentMultiplier": "1.001049053505552371",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SNAP",
+      "address": "0xF6589F11Bc40b669e584073F428B05562F568733",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SKHY",
+      "address": "0x84CAb63bc87912E71ad199ff14A0bA45de68FeF8",
+      "currentMultiplier": "1.000060353549285624",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CBRS",
+      "address": "0x5c90450Bbb4273D7b2f17CF6917AEB237A569679",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "FUTU",
+      "address": "0xeB30663bDFf0622Ef4e4E5cBb4E975F19f33f51D",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "TSM",
+      "address": "0x58FfE4a942d3885bAa22D7520691F611EF09e7AA",
+      "currentMultiplier": "1.002728577037771211",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "NU",
+      "address": "0x408c14038a04f7bD235329E26d2bf569ee20e250",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "INTC",
+      "address": "0xc72b96e0E48ecd4DC75E1e45396e26300BC39681",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "MSFT",
+      "address": "0xe93237C50D904957Cf27E7B1133b510C669c2e74",
+      "currentMultiplier": "1.001737154378546732",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "RCAT",
+      "address": "0xFDE6b5d9BB419B10C23268c74e369AbFF39C0460",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "RGTI",
+      "address": "0x284358abc07F9359f19f4b5b4aC91901Be2597Ba",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "TTWO",
+      "address": "0x5e81213613b6B86EaB4c6c50d718d34359459786",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "META",
+      "address": "0xc0D6457C16Cc70d6790Dd43521C899C87ce02f35",
+      "currentMultiplier": "1.000541459879451635",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "VICR",
+      "address": "0x6006ed4B2F94110851ff7509D97D034f0EeD9226",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "TSEM",
+      "address": "0x89776d4Cd68193597A2fC132cfaC1fDe36CCeA8a",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "RDDT",
+      "address": "0x05b37Fb53A299a1b874A619e1c4C404D52C36F4C",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "GLW",
+      "address": "0x7c04E6A3368F2A1DE3874f0e80d2e0A1a9915da6",
+      "currentMultiplier": "1.001601972014509993",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "UPS",
+      "address": "0xf23250dac154D05Bb671CB0d0eBEf3c635c79CE2",
+      "currentMultiplier": "1.012382312939883551",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "PANW",
+      "address": "0xB039597eD45CBa7B6E2fb9E8BE51802969CEe5Be",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "LHX",
+      "address": "0x48d60243c66437c6ac3c2495Be94747aEd5Dfe25",
+      "currentMultiplier": "1.004922488323561562",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "MCD",
+      "address": "0x2fdaa4604F10F4AE7f66fa48A174bCd25b1ece20",
+      "currentMultiplier": "1.004781541753936049",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "FLY",
+      "address": "0x03BC731Ffb162cdd7B98D3C6542bFC291126075d",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SNDK",
+      "address": "0xB90A19fF0Af67f7779afF50A882A9CfF42446400",
+      "currentMultiplier": "8.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "BA",
+      "address": "0x4D21483a44Bf67a86b77E3dA301411880797D452",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "INTU",
+      "address": "0x56d23beE5f41A7120170b0c603Dae30128e460e9",
+      "currentMultiplier": "1.003226934400018698",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "ELF",
+      "address": "0x39EC44Bee4F6A116c6F9B8De566848a985C53C60",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "GDX",
+      "address": "0xBDFa7A06458Aa26b8E736E0fC87aD37C3BB8Ac2e",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AMZN",
+      "address": "0x12f190a9F9d7D37a250758b26824B97CE941bF54",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "NFLX",
+      "address": "0xE0444EF8BF4eD74f74FD73686e2ddF4C1c5591E8",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CRCL",
+      "address": "0xdF0992E440dD0be65BD8439b609d6D4366bf1CB5",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "PYPL",
+      "address": "0xa45aBDc77918F7B9199b022eEe400C0BC5712BD2",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "USAR",
+      "address": "0xd917B029C761D264c6A312BBbcDA868658eF86a6",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "VST",
+      "address": "0x561e2a49212b7cCF47f2744Ccb83e200722fADBc",
+      "currentMultiplier": "1.001114738710796417",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CSCO",
+      "address": "0xF543967EEBB6f1917992eF0E68De63ab07a5a0dA",
+      "currentMultiplier": "1.002674650028132112",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "FISV",
+      "address": "0x9ECe29A4A2397C0a35fb5fA8EE2b9509130a98cc",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "GOOGL",
+      "address": "0x2e0847E8910a9732eB3fb1bb4b70a580ADAD4FE3",
+      "currentMultiplier": "1.000193924414112587",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "BB",
+      "address": "0x48E39E56aCdbA37b09020C0b734A613C9a2f100A",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CVNA",
+      "address": "0xa4f319104089FE321dc8093C6E707d4fE190A988",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AXTI",
+      "address": "0x141eEa040c2250eEc0314e336975e81f85f6585e",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "MOD",
+      "address": "0xc6Cbad1016b38B797610c25E1dc7D95988B1f362",
+      "currentMultiplier": "1.032769854745640387",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "LULU",
+      "address": "0x4e62068525Ab11FE768e29dfD00ef909B9803016",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "LMT",
+      "address": "0x329fcACEb9AD6F9580DD5F643fed0646900D043c",
+      "currentMultiplier": "1.004018449123544518",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "INFQ",
+      "address": "0xB853bC83a753342a4f8320ea680b4B1E84118D21",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SGOV",
+      "address": "0x92FD66527192E3e61d4DDd13322Aa222DE86F9B5",
+      "currentMultiplier": "1.011721228733664937",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "OUST",
+      "address": "0x40E7a279850e443f582059ae5dC1c3b6563E6395",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "IREN",
+      "address": "0xF0AB0c93bE6F41369d302e55db1A96b3c430212D",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "MRNA",
+      "address": "0x43B07D15cE533bEc5476d70C22a78a1B2B662155",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "LRCX",
+      "address": "0x57b0030166DB0C31690d1A5aA167e2e26e2C29a4",
+      "currentMultiplier": "1.001841362801426011",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "BND",
+      "address": "0x2F62fC9fAbb470C690f141c28340eD832bB27020",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CEG",
+      "address": "0xaE517A2903E68bd929Dfd15be875F8369D53e94a",
+      "currentMultiplier": "1.001050143893064654",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "ALAB",
+      "address": "0x748c32c3ca24eDf31ea597Db1F3d330a7a6DA3Dc",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "TEM",
+      "address": "0xB1CC0EC7Db69Cf43539119814df40071b9d61793",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "BULL",
+      "address": "0xceF9027c7d6985b85f0BA431125073529A947A68",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "UNH",
+      "address": "0xcF364ea52787e289De6F32077834056E3E70D6A8",
+      "currentMultiplier": "1.004241501039702113",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CLOV",
+      "address": "0x62200915e7DEab1eC7f79fb246daDbB80eACdDd0",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "BABA",
+      "address": "0xad25Ac6C84D497db898fa1E8387bf6Af3532a1c4",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SIMO",
+      "address": "0x77E655E37F4d913fB9540e0d541D824171a60e81",
+      "currentMultiplier": "1.002144055355468904",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "WDC",
+      "address": "0xF52597345A8Edf418bc4071b4a35112472277D3e",
+      "currentMultiplier": "1.000217565250523909",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CLSK",
+      "address": "0xcBB95BBF36099d34dA091dc6Fa6F49EfA257Cee3",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "PLTR",
+      "address": "0x894E1EC2D74FFE5AEF8Dc8A9e84686acCB964F2A",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "MU",
+      "address": "0xfF080c8ce2E5feadaCa0Da81314Ae59D232d4afD",
+      "currentMultiplier": "1.000183456682946507",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "ASTS",
+      "address": "0x1AF6446f07eb1d97c546AFC8c9544cBDF3AD5137",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "POWL",
+      "address": "0x237c16D66590F67B886d978ACD362EAeaD8B18c7",
+      "currentMultiplier": "1.000396811938273698",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "VTI",
+      "address": "0x0594134DF3f171a354D9C85eBD65b7A6148F6D09",
+      "currentMultiplier": "1.001751012345030813",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "RKLB",
+      "address": "0x3b14C39E89D60D627b42a1A4CA45b5bb45Fc12e2",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "TER",
+      "address": "0x2778C5024D5cA2CdB0f8eAD671ffc69963AdCD9C",
+      "currentMultiplier": "1.001055830010779117",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CRWV",
+      "address": "0x5f10A1C971B69e47e059e1dC91901B59b3fB49C3",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CLS",
+      "address": "0xBf449977089c718C004a66C554B26B94ef3Ad4De",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "FIG",
+      "address": "0x41F4267525a8AFf329540eF24fD83d9044758B33",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AMD",
+      "address": "0x86923f96303D656E4aa86D9d42D1e57ad2023fdC",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "EWY",
+      "address": "0x7f0aBeF0C07280F82c6a08ead09dEd6BAE2C13Fc",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SLS",
+      "address": "0x285b231728c7E4333799183DF1094d775246a535",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CRDO",
+      "address": "0x4D67253bc223e6b0e104F1084c1fb2b669dDC41b",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SMH",
+      "address": "0x072f979c2CAc8e1391B0162a87Fee094bF8744a0",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "VRT",
+      "address": "0xFA78C12E6488814A0262E4e802749a4a737d5fB7",
+      "currentMultiplier": "1.000526714022785164",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "NOW",
+      "address": "0x0C3260aF4B8f13a69c4c2dFb84fD667890CDFa14",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "XLK",
+      "address": "0x15Cd20759CE7F3285c29A319dE2D1A2e098c6f43",
+      "currentMultiplier": "1.000804404520428861",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AMBA",
+      "address": "0x99D9D8663545151603863C5AcbD6FC3218899009",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "NVDA",
+      "address": "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC",
+      "currentMultiplier": "1.001881931119260730",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "JOBY",
+      "address": "0xb334C5cE741B80B5B671F47F5C269Cb193fe8E24",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "QUBT",
+      "address": "0x59818904ab4cE163b3cE4FfB64f2D6Ca02c434B4",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "USO",
+      "address": "0xa30FA36Db767ad9eD3f7a60fC79526fB4d56D344",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "PWR",
+      "address": "0x9Ab02Ead789b6903c3c44d0ED32F9c707CDF12FD",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "F",
+      "address": "0x25C288E6D899b9BC30160965aD9644c67e73bE0C",
+      "currentMultiplier": "1.008519908965636470",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "ZS",
+      "address": "0x7dc013eB55e436f30d7ED1AFE4E36d6e45e3c3f7",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "COIN",
+      "address": "0x6330D8C3178a418788dF01a47479c0ce7CCF450b",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "XOM",
+      "address": "0xf9B46d3D1B22199D4D1025a9cEDB540A33F1a2d5",
+      "currentMultiplier": "1.005385843851125089",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "NBIS",
+      "address": "0x9D9c6684F596F66a64C030B93A886D51Fd4D7931",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SHY",
+      "address": "0xBE274710Bf3d9567e1B290eF6a5F9f90ca016FD8",
+      "currentMultiplier": "1.006355277830123554",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SMR",
+      "address": "0x1Eebee7F74517e0279dFb09d25B0407bEEc3FDd6",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SOUN",
+      "address": "0x6E3Dfd9f7e1649BaA14D25cac18C94d62dB10A54",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "POET",
+      "address": "0xcf6B2D875361be807EAfa57458c80f28521F9333",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "APP",
+      "address": "0xA249BAF1063Af884807C1E1400AEf7784836917E",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AAOI",
+      "address": "0x521Cf887E6531c6F667b5BC4D896E5d9bfE8EB2E",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "LITE",
+      "address": "0x8eF20885F94e3D9bc7eB3080279188Bd5ED7c08C",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AEIS",
+      "address": "0xfAf9cb261B5FCC1f404Bb10CD39C5c6C1974E612",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "KTOS",
+      "address": "0x7FD06a4d81cCfA3F351394E144d5191874C31313",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AMAT",
+      "address": "0x36046893810a7E7fCE501229d57dc3FC8c8716d0",
+      "currentMultiplier": "1.001059374102898949",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "MRVL",
+      "address": "0x62fd0668e10D8B72339BE2DCF7643001688ff13B",
+      "currentMultiplier": "1.000151336736428647",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "JBL",
+      "address": "0xEAf2512dFC1bEAc608F8794B3793CD4E02894Aa6",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "LLY",
+      "address": "0x8005d266423c7ea827372c9c864491e5786600ea",
+      "currentMultiplier": "1.000839971034982527",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "QCOM",
+      "address": "0x0f17206447090e464C277571124dD2688E48AEA9",
+      "currentMultiplier": "1.005087475701900574",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "BMNR",
+      "address": "0x9a7842EDed60b0FE1e03eEc342C82A397c821eD0",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "JNJ",
+      "address": "0x03DfbBE0AC4E7bCDaFd08eD41A400326B77D8c80",
+      "currentMultiplier": "1.003434073010087571",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "KSS",
+      "address": "0x12e3c047bf9AeCAF9dDC98c05C31BFD1dd043993",
+      "currentMultiplier": "1.004610068732316661",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "ANET",
+      "address": "0x28bABD556b60E53663B8615036479a29c2CDd1Bf",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "TTEQ",
+      "address": "0x80E10255A83B257F5A8674D363F547842aa53b8e",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CTSH",
+      "address": "0x63D5a3b6939a33f1e75d8Bcd85759858239600DB",
+      "currentMultiplier": "1.003596975962291769",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "PL",
+      "address": "0xAA4d64474c172010aB57719cb9951E6142a100d3",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "IONQ",
+      "address": "0x558378E000D634A36593E338eBacdd6207640EfE",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "TE",
+      "address": "0xb1969f6604CA1AE7a2cD3F1827876e914594CA2D",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SHOP",
+      "address": "0xF53F66751B1Eff985311b693531E3290F600c410",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "NVTS",
+      "address": "0xbE6702d7b70315376dC48a3293f24f0982F86386",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "PATH",
+      "address": "0xfb2664f07B6Aadd29ea7a59D8859b1AeB8645cDa",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "UMC",
+      "address": "0x0E6e67Ba88e7b5d9B67636A215c76779B948dE79",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "DIS",
+      "address": "0x501B1B3B79750313AD2C4CcCD08586c4C17d7283",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "ORCL",
+      "address": "0xb0992820E760d836549ba69BC7598b4af75dEE03",
+      "currentMultiplier": "1.004762916906792672",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "COHR",
+      "address": "0x92F9F459F1a9a5AD266b182BE7Bffd1C6c666894",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "GEV",
+      "address": "0x94B8AAE43A1cCc08Aa64B7D1F29b4D920aF4a0C9",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AUR",
+      "address": "0x373C06c4f7BDe527D7Dae4BA169E42b55E393CeD",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "IBM",
+      "address": "0x980dcf6766FA79f5Cf0c4AAdb3ab477ff15a9619",
+      "currentMultiplier": "1.004738628111767088",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "NAVN",
+      "address": "0xf7181b63Fdb858558A74ba96BC42732684cd7965",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "INOD",
+      "address": "0xf1953DAB6FaD537488d5A022361FfAa8B4c95eC6",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AAPL",
+      "address": "0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9",
+      "currentMultiplier": "1.001090616965388660",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AMC",
+      "address": "0x05a3d1Cd21d0C88145E82600E62e7E496e0F222B",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "RIVN",
+      "address": "0xB1BF26c1D20ff267A4f93550d1E0d06ac40a114B",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "GME",
+      "address": "0x1b0E319c6A659F002271B69dB8A7df2F911c153E",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "MPWR",
+      "address": "0x52D50D0280AD1054b43f052bD70a49a212A1b128",
+      "currentMultiplier": "1.001003337041156841",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "PENG",
+      "address": "0x9b23573b156B52565012F5cE02CDF60AFBaa70Be",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "ANT",
+      "address": "0xbbB6c29bCc3a1028A2B54310DF73F4F7A3bcB373",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "NET",
+      "address": "0x116F00968269B7bfbaD4109cE591d6E74c0601d4",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SCHD",
+      "address": "0xd63ABB2C13d7a8421a8017a712802053568e3C1D",
+      "currentMultiplier": "1.005538606893683992",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "LUNR",
+      "address": "0xa5D4968421bA94814Be3B136b15cf422101aC1a3",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "MSTR",
+      "address": "0xec262a75e413fAfD0dF80480274532C79D42da09",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "ABCL",
+      "address": "0x3139D77Ace0cbAA5bDfD38bD1F1911a794AF0B0e",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AXON",
+      "address": "0xC27dBD474aF5181c5A8777903690D8D262D12648",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "TSLA",
+      "address": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "EWT",
+      "address": "0x1c690498150252222C275A5CEd69d3A6b1f52D5E",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "FTNT",
+      "address": "0x3FB8976980d486084b2eb4a404BD12e72823958f",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "HPE",
+      "address": "0x59dd09d4900C2E4B5F75b7c0d4E6796fcc234Cb1",
+      "currentMultiplier": "1.001716957939304938",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "VSAT",
+      "address": "0x26dCbfb34FC83CAbD6990f449674efDc6097fF85",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "ADBE",
+      "address": "0x232B8ed6377BE97813853B0Ac104c4Cda8378d1B",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "XNDU",
+      "address": "0xA8eB3BCcbf2017eE7CBfb652eB51CF2E1B153289",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "DDOG",
+      "address": "0x27c99fBde9D0d2AA4f4Bfb4943f237843DdF6958",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "RDW",
+      "address": "0x92Ef19E82bD8fF36661DE838D5eaE7e5CEF0EfFE",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "BE",
+      "address": "0x822CC93fFD030293E9842c30BBD678F530701867",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "DJT",
+      "address": "0x1D11f0496982706C5e14A514D4E79F2e6BdE4516",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "UBER",
+      "address": "0xbd335Aa5A1693F0121A5c0Ef18A080E9958DA78b",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "OKLO",
+      "address": "0x8B2f88497f15A18E9D4FFa1a8fFB8538399aE774",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "ZM",
+      "address": "0x44c4F142009036cF477eD2d09932051843137CF1",
+      "currentMultiplier": "1.001919240671644579",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "FLNC",
+      "address": "0x282e87451E10fA6679BC7D76C69BE44cD3fC777C",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SLV",
+      "address": "0x411eFb0E7f985935DAec3D4C3ebaEa0d0AD7D89f",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SOFI",
+      "address": "0x98E75885157C80992A8D41b696D8c9C6Fb30A926",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "DOCN",
+      "address": "0xc02f12B9fe9E707079EC0d546f3050d3F6C1F8bD",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "WULF",
+      "address": "0x348Be1A8663f15edDe5CDf8A96BB69078f7aB6Fd",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "COST",
+      "address": "0x4EA005168D7F09a7A0Ba9D1DEf21a479950E44C2",
+      "currentMultiplier": "1.020942045028083345",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "TTD",
+      "address": "0x0b5fb4031cae9163db10B169Ee72685F0EdC8545",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "HWM",
+      "address": "0xAEa445c5F3DB1a462998ccC422A875A361ee5d99",
+      "currentMultiplier": "1.000473517252257273",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "HIMS",
+      "address": "0xCceE82fE024c36fA15E1005edE3E9e4787e23D09",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "CELH",
+      "address": "0x8cF07C5A878945185d327aAa6e33FAa95F95e7bF",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "RBLX",
+      "address": "0xF0C4BF4C582cb3836e98394b1d4e7B7281101bE8",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SPMO",
+      "address": "0xAd622320e520de39e72d41EF07438C3Fd3354875",
+      "currentMultiplier": "1.002024883742416310",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AMKR",
+      "address": "0xDd356AA38F40A7b7076755aC854B6FBb1F0D305B",
+      "currentMultiplier": "1.000866850964062008",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "ONTO",
+      "address": "0x8ff63eAeEe3fE54Ba450c4F5538064Ec5A893Aef",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "SOXX",
+      "address": "0x75742c18BC1f1C5c5f448f4C9D9C6F66dafAAa38",
+      "currentMultiplier": "3.001352514631277880",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "ASML",
+      "address": "0x47F93d52cBeC7C6D2CfC080e154002370a60dAEA",
+      "currentMultiplier": "1.000877991671177134",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "HII",
+      "address": "0xEB61c0Ed490A367d4E3631cCf8a74B3bfc7E775D",
+      "currentMultiplier": "1.003155193685416583",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "AVAV",
+      "address": "0xF6290b5e7C26502e2dA514C31509849718EA76A5",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "INDA",
+      "address": "0xACEF2e09adb47aD6aBeBAD9fF06689E60615C2B6",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "MDB",
+      "address": "0xDdf2266b79abf0B48898959B0ed6E6adf512be74",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "PFE",
+      "address": "0x7066A64c24e4206CD62E83bf198c1E7EB361F51e",
+      "currentMultiplier": "1.010110827092460624",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "KLAC",
+      "address": "0x96b933C74eCB4A0926b9210cef7b743EF46be2E9",
+      "currentMultiplier": "1.001026164732234479",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "ZETA",
+      "address": "0xE674C5c071821f48BB2d12CAdb83617Eff438f9e",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    },
+    {
+      "symbol": "IBRX",
+      "address": "0x7c148F74ac7445D1F28366b7FcDC6792a9Fcd0Cf",
+      "currentMultiplier": "1.000000000000000000",
+      "pendingMultiplier": "",
+      "pendingMultiplierEffectiveTime": null
+    }
+  ]
+}

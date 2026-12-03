@@ -1,0 +1,32 @@
+# Local research PDFs & Windows ADS metadata
+*.pdf
+*:Zone.Identifier
+
+# Secrets & wallets
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# Rust
+/target/
+crates/target/
+**/*.rs.bk
+
+# Foundry / Solidity
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lcov.info
+
+# Runtime logs & telemetry
+logs/
+data/
+*.jsonl
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
